@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Quantum Singular Value Transformation (QSVT) Laboratory</title>
+<meta name="description" content="Interactive browser-based laboratory for Quantum Singular Value Transformation (QSVT), SVD, Unitary Block Encoding, and Quantum Signal Processing.">
+<link rel="canonical" href="https://syedshubha.com/qsvt/">
+
+<!-- Open Graph / LinkedIn / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syedshubha.com/qsvt/">
+<meta property="og:title" content="Interactive Quantum Singular Value Transformation (QSVT) Laboratory">
+<meta property="og:description" content="Interactive browser-based mathematical laboratory realizing SVD, Unitary Block Encoding, Quantum Signal Processing, and the QSVT theorem.">
+<meta property="og:image" content="https://syedshubha.com/images/qsvt_schrodinger_kitty.jpg">
+<meta property="og:image:secure_url" content="https://syedshubha.com/images/qsvt_schrodinger_kitty.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="474">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://syedshubha.com/qsvt/">
+<meta name="twitter:title" content="Interactive Quantum Singular Value Transformation (QSVT) Laboratory">
+<meta name="twitter:description" content="Interactive browser-based mathematical laboratory realizing SVD, Unitary Block Encoding, Quantum Signal Processing, and the QSVT theorem.">
+<meta name="twitter:image" content="https://syedshubha.com/images/qsvt_schrodinger_kitty.jpg">
+<meta name="twitter:creator" content="@syed_shubha">
+<link rel="alternate" type="application/rss+xml" title="Syed Emad Uddin Shubha — Research Blog" href="https://syedshubha.com/feed.xml">
+<script id="qsvt-theme-init">
+(function () {
+  let theme = 'dark';
+  try {
+    const saved = localStorage.getItem('syed_theme');
+    if (saved === 'light' || saved === 'dark') theme = saved;
+  } catch (_) { /* Keep the portfolio default when storage is unavailable. */ }
+  if (document.documentElement) document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2323113d'/%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='30' y='43' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E%7CS%E2%9F%A9%3C/text%3E%3C/svg%3E">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --navy-900: #23113d;
+    --academic-blue: #461d7c;
+    --academic-blue-dark: #2f1157;
+    --academic-blue-light: #f4effa;
+    --gold-accent: #9a6f1a;
+    --gold-bright: #d4af37;
+    --gold-soft: #faf4e4;
+    --text-primary: #1c1030;
+    --text-secondary: #43355b;
+    --text-muted: #66587d;
+    --bg-page: #f9f8fb;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3f0f8;
+    --border-light: #e6e1ef;
+    --border-medium: #d1c9e0;
+    --shadow-sm: 0 1px 3px rgba(35,17,61,.06), 0 1px 2px rgba(35,17,61,.04);
+    --shadow-md: 0 4px 12px -2px rgba(35,17,61,.09), 0 2px 6px -1px rgba(35,17,61,.04);
+    --success: #166534;
+    --danger: #991b1b;
+    --plot-bound: #b46a5c;
+    --nav-bg: rgba(255,255,255,.96);
+    --accent: var(--academic-blue);
+    --accent2: var(--academic-blue-dark);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --navy-900: #f3effa;
+    --academic-blue: #c4a1ff;
+    --academic-blue-dark: #e2ceff;
+    --academic-blue-light: rgba(139,92,246,.16);
+    --gold-accent: #e5c158;
+    --gold-soft: rgba(212,175,55,.16);
+    --text-primary: #f1ecf9;
+    --text-secondary: #c5b8de;
+    --text-muted: #a899c0;
+    --bg-page: #0d0818;
+    --bg-surface: #160e29;
+    --bg-subtle: #1d1336;
+    --border-light: #2a1d47;
+    --border-medium: #3e2b66;
+    --shadow-sm: 0 2px 6px rgba(0,0,0,.35);
+    --shadow-md: 0 8px 20px -2px rgba(0,0,0,.48);
+    --success: #86efac;
+    --danger: #fca5a5;
+    --plot-bound: #e69d8f;
+    --nav-bg: rgba(15,9,28,.96);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  body { margin: 0; background: var(--bg-page); color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3 { font-family: 'Newsreader',Georgia,serif; letter-spacing: -.015em; color: var(--navy-900); }
+  a { color: var(--academic-blue); text-underline-offset: 3px; }
+  a:hover { color: var(--academic-blue-dark); }
+  :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 4px; }
+  .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 1100;
+    background: var(--bg-surface); padding: .6rem 1rem; border-radius: 6px; }
+  .skip-link:focus { top: .75rem; }
+  .navbar { position: sticky; top: 0; z-index: 1000; background: var(--nav-bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); }
+  .nav-container { max-width: 1220px; margin: 0 auto; padding: .75rem 2rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; }
+  .nav-brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; flex-shrink: 0; }
+  .brand-monogram { width: 38px; height: 38px; border-radius: 8px; background: #23113d;
+    color: #fff; border: 1.5px solid rgba(212,175,55,.65); font-family: 'Newsreader',Georgia,serif;
+    font-size: 1.05rem; font-weight: 700; display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+  .brand-text { display: flex; flex-direction: column; }
+  .nav-brand-name { font-family: 'Newsreader',Georgia,serif; color: var(--navy-900);
+    font-size: 1.3rem; font-weight: 700; line-height: 1.15; }
+  .nav-brand-sub { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .nav-menu { display: flex; align-items: center; justify-content: flex-end; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .nav-menu a { display: inline-block; color: var(--text-secondary); text-decoration: none;
+    font-size: .84rem; font-weight: 500; padding: .35rem 0; white-space: nowrap; }
+  .nav-menu a:hover,.nav-menu a[aria-current="page"] { color: var(--navy-900); }
+  .nav-menu a[aria-current="page"] { border-bottom: 2px solid var(--gold-bright); }
+  .nav-menu .nav-pill-btn { padding: .42rem .9rem; background: #461d7c; color: #fff;
+    border: 1px solid rgba(212,175,55,.45); border-radius: 6px; }
+  .nav-menu .nav-pill-btn:hover { background: #5b259f; color: #fff; }
+  button { font: inherit; font-size: .82rem; font-weight: 600; padding: .55rem .9rem;
+    border: 1px solid transparent; border-radius: 6px; background: #461d7c; color: #fff;
+    cursor: pointer; min-height: 40px; transition: background .2s ease,border-color .2s ease; }
+  button:hover { background: #5b259f; border-color: var(--gold-bright); }
+  button:disabled { opacity: .65; cursor: wait; }
+  .theme-toggle-btn { display: inline-flex; align-items: center; gap: .4rem; flex-shrink: 0;
+    border: 1.5px solid var(--gold-accent); border-radius: 999px; background: var(--gold-soft);
+    color: var(--text-primary); white-space: nowrap; padding: .42rem .8rem; }
+  .theme-toggle-btn:hover { background: var(--gold-bright); color: #23113d; }
+  #themeToggleIcon { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+  #themeToggleIcon svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .theme-icon-moon { display: none; }
+  html:not([data-theme="dark"]) .theme-icon-sun { display: none; }
+  html:not([data-theme="dark"]) .theme-icon-moon { display: block; }
+  .lab-container { max-width: 1180px; margin: 0 auto; padding: 2.7rem 2rem 1.8rem; }
+  header.title { padding-bottom: 1.5rem; margin-bottom: 1.35rem; border-bottom: 1px solid var(--border-medium); }
+  .eyebrow { color: var(--gold-accent); font-size: .75rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .65rem; }
+  header.title h1 { margin: 0 0 .65rem; font-size: clamp(2.1rem,4.2vw,3.25rem); font-weight: 600; line-height: 1.1; max-width: 950px; }
+  header.title .subtitle { color: var(--text-secondary); font-size: 1rem; max-width: 800px; }
+  .lead { color: var(--text-secondary); max-width: 940px; margin: 0 0 1.5rem; }
+  .stage-nav { display: flex; flex-wrap: wrap; gap: .5rem .75rem; padding: 0; margin: 1.4rem 0 0; list-style: none; }
+  .stage-nav a { display: block; border: 1px solid var(--border-medium); border-radius: 6px;
+    padding: .35rem .65rem; text-decoration: none; font-size: .78rem; font-weight: 600; }
+  .stage-nav a:hover { background: var(--academic-blue-light); }
+  section.step { background: var(--bg-surface); border: 1px solid var(--border-light);
+    border-radius: 14px; box-shadow: var(--shadow-sm); padding: 1.7rem; margin: 1.5rem 0; min-width: 0; }
+  section.step:first-of-type { border-top: 3px solid var(--gold-bright); }
+  section.step h2 { margin: 0 0 .9rem; font-size: 1.65rem; line-height: 1.25; }
+  h3 { margin: 1.4rem 0 .5rem; font-size: 1.3rem; line-height: 1.35; }
+  h4 { color: var(--text-secondary); font-size: .78rem; text-transform: uppercase; letter-spacing: .045em; margin: 1rem 0 .55rem; }
+  p { margin: .65rem 0 1rem; }
+  ol { padding-left: 1.3rem; }
+  li { margin-bottom: .3rem; }
+  .nav-menu li,.stage-nav li { margin: 0; }
+  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.6rem; }
+  .grid2 > div { min-width: 0; }
+  .matrix-grid { display: inline-grid; gap: 8px; margin: 8px 0; max-width: 100%; }
+  .matrix-grid input { width: 80px; min-width: 0; text-align: center; font-size: 15px; }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .65rem; margin: 1rem 0; }
+  .controls label { display: inline-flex; align-items: center; gap: .4rem; }
+  .controls select { max-width: 100%; }
+  select,input[type="number"],input[type="text"] { font: inherit; font-size: .85rem; min-height: 40px;
+    padding: .45rem .6rem; border: 1px solid var(--border-medium); border-radius: 6px;
+    color: var(--text-primary); background: var(--bg-subtle); }
+  input[type="text"] { max-width: 100%; }
+  input[type="range"] { width: 200px; max-width: 100%; accent-color: var(--academic-blue); vertical-align: middle; }
+  .matrix { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: top;
+    font-family: 'JetBrains Mono',monospace; font-size: 12px; white-space: pre; line-height: 1.65;
+    color: var(--text-primary); background: var(--bg-subtle); border: 1px solid var(--border-light);
+    border-radius: 6px; margin: .4rem 0; padding: .8rem 1rem; }
+  .label { color: var(--text-secondary); font-weight: 600; margin-right: .3rem; }
+  #qspFeasibility { overflow-wrap: anywhere; }
+  .note { margin: 1rem 0; border-left: 3px solid var(--gold-bright); border-radius: 0 6px 6px 0;
+    background: var(--gold-soft); color: var(--text-secondary); padding: .75rem 1rem; font-size: .86rem; }
+  .pill { display: inline-block; font-family: 'JetBrains Mono',monospace; font-size: .78rem;
+    background: var(--academic-blue-light); color: var(--academic-blue); border-radius: 6px; padding: .2rem .6rem; margin: .2rem; }
+  .pill.angle,.matrix-highlight { color: var(--gold-accent); background: var(--gold-soft); font-weight: 600; }
+  .matrix-highlight { padding: 1px 4px; border-radius: 3px; }
+  table.mini { display: block; width: max-content; max-width: 100%; overflow-x: auto;
+    border-collapse: collapse; font-size: .78rem; margin: .6rem 0; }
+  table.mini td,table.mini th { border: 1px solid var(--border-medium); padding: .4rem .65rem; text-align: center; }
+  table.mini th { background: var(--academic-blue-light); color: var(--academic-blue); font-weight: 600; }
+  table.mini tr:nth-child(even) { background: var(--bg-subtle); }
+  svg.plot { display: block; width: 400px; max-width: 100%; height: auto; background: var(--bg-subtle);
+    border: 1px solid var(--border-medium); border-radius: 10px; margin: .75rem 0; }
+  details { border: 1px solid var(--border-light); border-radius: 6px; padding: .6rem .9rem; margin: 1rem 0; }
+  details summary { cursor: pointer; color: var(--academic-blue); font-weight: 600; font-size: .88rem; }
+  .small { color: var(--text-muted); font-size: .77rem; }
+  .good { color: var(--success); font-weight: 600; }
+  .bad { color: var(--danger); font-weight: 600; }
+  .progressBar { width: 100%; height: 5px; border-radius: 3px; background: var(--border-light); overflow: hidden; margin: .65rem 0; }
+  .progressBar div { height: 100%; background: var(--gold-bright); transition: width .2s; }
+  mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+  footer.byline { padding: 1.5rem 0; margin-top: 2.3rem; border-top: 1px solid var(--border-medium);
+    text-align: center; font-size: .83rem; color: var(--text-muted); }
+  footer.byline strong { color: var(--text-secondary); }
+  footer.byline p { margin: .3rem 0; }
+  @media (max-width: 1050px) {
+    .nav-container { flex-wrap: wrap; gap: .7rem 1rem; }
+    .nav-menu { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; gap: .2rem 1.1rem; }
+    html { scroll-padding-top: 150px; }
+  }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 600px) {
+    .nav-container { padding: .7rem 1rem; }
+    .nav-menu { gap: .2rem .9rem; }
+    .nav-menu a { font-size: .76rem; }
+    .nav-menu .nav-pill-btn { padding: .35rem .6rem; }
+    .theme-toggle-btn { font-size: .76rem; padding: .35rem .65rem; }
+    .lab-container { padding: 1.7rem 1rem 1rem; }
+    section.step { padding: 1.15rem; margin: 1rem 0; }
+    section.step h2 { font-size: 1.45rem; }
+    .matrix { font-size: 11px; padding: .65rem; }
+    .matrix-grid input { width: 100%; max-width: 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,*::before,*::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to the laboratory</a>
+<nav class="navbar" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="https://syedshubha.com/" class="nav-brand" aria-label="Syed Shubha, main portfolio">
+      <span class="brand-monogram" aria-hidden="true">|S⟩</span>
+      <span class="brand-text"><span class="nav-brand-name">Syed Shubha</span><span class="nav-brand-sub">QI Researcher</span></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="https://syedshubha.com/research/">Research</a></li>
+      <li><a href="https://syedshubha.com/#publications">Publications</a></li>
+      <li><a href="https://syedshubha.com/blog/">Blog &amp; Notes</a></li>
+      <li><a href="./" aria-current="page">QSVT Lab</a></li>
+      <li><a href="https://syedshubha.com/memes/" class="nav-pill-btn">Quantum Memeology</a></li>
+    </ul>
+    <button class="theme-toggle-btn" type="button" id="themeToggleBtn" aria-label="Switch to light theme">
+      <span id="themeToggleIcon" aria-hidden="true">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span><span id="themeToggleLabel">Light Mode</span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content" class="lab-container" tabindex="-1">
+
+
+<header class="title">
+  <p class="eyebrow">Interactive quantum computing</p>
+  <h1>Quantum Singular Value Transformation</h1>
+  <div class="subtitle">Explore how a matrix becomes a quantum operation. Adjust $A$ and the polynomial $P$, then follow each stage of the calculation.</div>
+  <nav aria-label="Laboratory stages">
+    <ul class="stage-nav">
+      <li><a href="#input-matrix">Input matrix</a></li>
+      <li><a href="#singular-values">I. Singular values</a></li>
+      <li><a href="#block-encoding">II. Block encoding</a></li>
+      <li><a href="#signal-processing">III. Signal processing</a></li>
+      <li><a href="#transformation">IV. Transformation</a></li>
+      <li><a href="#verification">Verification</a></li>
+    </ul>
+  </nav>
+</header>
+
+<p class="lead">This laboratory computes an SVD and a unitary dilation, explores scalar QSP phase synthesis, and displays the target singular-value transformation. The scalar sequence uses the full complex upper-left entry. Feasibility checks and numerical fitting are reported separately; the displayed matrix transformation is calculated from the SVD, rather than from an assembled QSVT circuit.</p>
+
+<!-- INPUT -->
+<section class="step" id="input-matrix">
+  <h2>Specification of the Input Matrix $A$</h2>
+  <p>The framework supports any real matrix of dimensions $m\times n$ with $m,n\in\{2,3\}$, covering both square and rectangular cases.</p>
+
+  <div class="controls">
+    <span class="label">Dimensions:</span>
+    <label>rows <select id="dimM" onchange="rebuildMatrix()">
+      <option value="2">2</option><option value="3" selected>3</option>
+    </select></label>
+    <label>columns <select id="dimN" onchange="rebuildMatrix()">
+      <option value="2" selected>2</option><option value="3">3</option>
+    </select></label>
+    <button onclick="preset('identity')">Identity-like</button>
+    <button onclick="preset('rank1')">Rank-deficient</button>
+    <button onclick="preset('orth')">Orthogonal columns</button>
+    <button onclick="preset('asym')">Asymmetric</button>
+    <button onclick="preset('random')">Randomise</button>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <span class="label">$A =$</span>
+      <div id="matrixInput" class="matrix-grid"></div>
+    </div>
+    <div>
+      <h3>Quantitative Summary of $A$</h3>
+      <div id="quickfacts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 1 -->
+<section class="step" id="singular-values">
+  <h2>Stage I · Singular Value Decomposition: $A = U\,\Sigma\,V^{\dagger}$</h2>
+  <p>The Singular Value Decomposition expresses an arbitrary $m\times n$ matrix as the composition of an input rotation, a diagonal stretch, and an output rotation. The SVD identifies the input and output singular directions. An odd singular-value transformation maps right singular vectors to left singular vectors; an even transformation acts within a chosen singular space, as shown in Stage IV.</p>
+
+  <details>
+    <summary>Computational procedure (click to expand)</summary>
+    <ol>
+      <li>Form the Gram matrix $M = A^{\dagger} A$, which is symmetric positive semidefinite of order $n$.</li>
+      <li>Diagonalise $M$ via the cyclic Jacobi eigenvalue algorithm to obtain orthonormal eigenvectors and non-negative eigenvalues $\lambda_i$.</li>
+      <li>Define the singular values $\sigma_i = \sqrt{\lambda_i}$ and assemble $V$ from the eigenvectors of $M$.</li>
+      <li>Compute the columns of $U$ via $u_i = A v_i / \sigma_i$ for $\sigma_i > 0$, and complete the orthonormal basis by Gram–Schmidt where necessary.</li>
+      <li>If $m < n$ the procedure is applied to $A^{\dagger}$ and the resulting factors are transposed accordingly.</li>
+    </ol>
+  </details>
+
+  <div id="svdOutput"></div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="step" id="block-encoding">
+  <h2>Stage II · Block Encoding of $A$ within a Unitary Dilation</h2>
+  <p>A non-unitary operator cannot be implemented directly on a quantum register. We therefore embed $A$, after sub-normalisation by a constant $\alpha \ge \lVert A\rVert_2$, as the upper-left block of a larger unitary operator $U_A$ acting on the system together with one or more ancillary qubits. The original matrix is recovered by projecting the ancilla onto $|0\rangle$:
+  $$\bigl(\langle 0^{a}|\otimes I\bigr)\,U_A\,\bigl(|0^{a}\rangle\otimes I\bigr) \;=\; A/\alpha.$$
+  For an $m\times n$ block $B = A/\alpha$ with $\lVert B\rVert\le 1$, the canonical cosine–sine dilation is
+  $$U_A=\begin{bmatrix} B & \sqrt{I_m - B B^{\dagger}}\\[2pt] \sqrt{I_n - B^{\dagger} B} & -B^{\dagger}\end{bmatrix}\in\mathbb{R}^{(m+n)\times(m+n)}.$$
+  This construction is exactly unitary whenever $\lVert B\rVert\le 1$.</p>
+
+  <div id="blockOutput"></div>
+  <div class="note">Verification: the upper-left $m\times n$ block of $U_A$ literally equals $B = A/\alpha$, and direct computation confirms $U_A^{\dagger} U_A = I_{m+n}$.</div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="step" id="signal-processing">
+  <h2>Stage III · Quantum Signal Processing and the Phase Angles $\vec\phi$</h2>
+  <p>Quantum Signal Processing realises a polynomial transformation of a scalar variable $x\in[-1,1]$ via an alternating sequence of two single-qubit rotations:
+  $$U_{\vec\phi}(x)=S(\phi_0)\,W(x)\,S(\phi_1)\,W(x)\cdots W(x)\,S(\phi_d),$$
+  where</p>
+
+  <div class="grid2">
+    <div>
+      <h4>Signal rotation $W(x)$: encodes the parameter</h4>
+      <div class="matrix">W(x) = [[ x        , i√(1−x²) ],
+       [ i√(1−x²) ,  x        ]]</div>
+      <p>$W(x) = e^{i\arccos(x)\,\sigma_x}$. The signal $x$ is the only non-tunable input; it will later play the role of a singular value $\sigma_i/\alpha$.</p>
+    </div>
+    <div>
+      <h4>Phase shift $S(\phi)$: the tunable knob</h4>
+      <div class="matrix">S(φ) = [[ e^{iφ},   0     ],
+       [   0   , e^{−iφ} ]]</div>
+      <p>$S(\phi) = e^{i\phi\sigma_z}$. The angles $\phi_0,\dots,\phi_d$ are the programmable degrees of freedom that determine which polynomial is realised.</p>
+    </div>
+  </div>
+
+  <h3>Selection of the polynomial $P(x)$</h3>
+  <div class="controls">
+    <span class="label">Polynomial $P(x)$:</span>
+    <select aria-label="Polynomial" id="polySelect" onchange="onPolyChange()">
+      <option value="identity" selected>Identity   ·   P(x) = x   ·   degree 1</option>
+      <option value="t3">Chebyshev T₃   ·   P(x) = 4x³ − 3x   ·   degree 3</option>
+      <option value="amp">Amplification   ·   P(x) = (3x − x³) / 2   ·   degree 3</option>
+      <option value="t5">Chebyshev T₅   ·   P(x) = 16x⁵ − 20x³ + 5x   ·   degree 5</option>
+      <option value="signApprox">Sign-function approximation   ·   degree 5</option>
+      <option value="custom">Custom polynomial …</option>
+    </select>
+    <span id="customPolyWrap" style="display:none">
+      coefficients (low → high, comma-separated):
+      <input type="text" aria-label="Polynomial coefficients, lowest degree first" id="customCoeffs" value="0,1,0,-0.5" oninput="onPolyChange()" size="22">
+    </span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h4>Selected polynomial</h4>
+      <div id="polyDisplay"></div>
+      <svg class="plot" id="polyPlot" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="Selected polynomial on the interval minus one to one, with singular-value sample points"></svg>
+      <div class="small">The dashed lines indicate the admissible bound $|P(x)|\le 1$. Green markers indicate the locations of $\sigma_i/\alpha$ for the present $A$.</div>
+    </div>
+    <div>
+      <h4>QSP in the full-entry convention</h4>
+      <p>This page fits $[U_{\vec\phi}(x)]_{1,1}=P(x)$ as a complex equality. For $d$ signal calls, exact synthesis exists if and only if there is a polynomial $Q$ with $\deg P\le d$, $\deg Q\le d-1$, respective parities $d$ and $d-1$, and
+      $$|P(x)|^2+(1-x^2)|Q(x)|^2=1\quad(x\in[-1,1]).$$
+      For $d=0$, $Q=0$ and $P$ is a constant of modulus one.</p>
+      <p>Equivalently, the degree and parity requirements on $P$ must hold together with $|P(x)|\le1$ for $x\in[-1,1]$, $|P(x)|\ge1$ for real $|x|\ge1$, and, when $d$ is even, $|P(iy)|\ge1$ for every real $y$. These are global conditions. In particular, $|P(\pm1)|=1$, and even sequences also require $|P(0)|=1$. See <a href="https://arxiv.org/abs/1806.01838">Gilyén et al., Theorems 3–4</a>.</p>
+      <p>For a real polynomial, degree, parity, and the bound on $[-1,1]$ are sufficient for a <em>real-part</em> construction, $\operatorname{Re}[U_{\vec\phi}(x)]_{1,1}=P(x)$. That construction can have a nonzero imaginary part and needs a suitable extraction circuit when used as a matrix block. It is a different target from the equality fitted here.</p>
+      <p>The checks below use exact rational arithmetic on the entered decimal coefficients to find obstructions. Passing a finite set of probes is not a proof of the global conditions. The Adam search is a numerical demonstration and may fail for a feasible target.</p>
+    </div>
+  </div>
+
+  <div id="qspFeasibility" class="note" aria-live="polite"></div>
+  <h3>Phase-Angle Computation</h3>
+  <p>The optimiser minimises the empirical $L^{2}$ loss
+  $$\mathcal{L}(\vec\phi)\;=\;\frac{1}{N}\sum_{k=1}^{N}\Bigl|\;\bigl[U_{\vec\phi}(x_k)\bigr]_{1,1}\;-\;P(x_k)\Bigr|^{2}$$
+  on a uniform grid $\{x_k\}\subset[-1,1]$. The optimisation is performed entirely in the browser; click the button below to (re)run it.</p>
+
+  <div class="controls">
+    <button onclick="runOptimisation()">Compute / Recompute $\vec\phi$</button>
+    <span id="optStatus" class="small"></span>
+  </div>
+  <div class="progressBar"><div id="optProgress" style="width:0%"></div></div>
+
+  <div id="anglesOutput"></div>
+
+  <h3>Numerical Check of the QSP Product</h3>
+  <p>For a numerical candidate, we construct $U_{\vec\phi}(x)$ at the selected point and compare its full complex entry with the target. A separate 257-point validation grid includes both endpoints. These checks report approximation error; they do not prove equality over a continuum.</p>
+
+  <div class="controls">
+    <span class="label">Sample point $x$:</span>
+    <input type="range" aria-label="QSP sample point x" id="qspX" min="-1" max="1" step="0.01" value="0.5" oninput="renderQspProduct()">
+    <span id="qspXVal" class="pill">x = 0.50</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h4>Explicit product $U_{\vec\phi}(x)$ at the chosen $x$</h4>
+      <div id="qspProductMatrix"></div>
+      <p class="small">The boxed entry is the complex $(1,1)$ position. Both its real and imaginary parts enter the error.</p>
+    </div>
+    <div>
+      <h4>Comparison: $[U_{\vec\phi}(x)]_{1,1}$ vs. $P(x)$ across the interval</h4>
+      <div id="qspVerifyTable"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 4 -->
+<section class="step" id="transformation">
+  <h2>Stage IV · Quantum Singular Value Transformation</h2>
+  <p>The scalar QSP structure can be lifted to a projected unitary encoding by alternating the encoding and its adjoint with phases on the appropriate input and output projectors. The phase convention must be converted consistently. For odd $P$, the target is $U P(\Sigma/\alpha)V^{\dagger}$, an $m\times n$ map. For even $P$, the right-space target is $V P(\Sigma_R/\alpha)V^{\dagger}$, an $n\times n$ operator, where $\Sigma_R$ includes zero singular values on the input kernel.</p>
+  <p>The matrix below is the target computed directly from the SVD. This page does not assemble or verify the lifted QSVT circuit. Its value remains a target calculation when Stage III diagnoses an impossible full-entry target or fails to find phases.</p>
+
+  <div id="qsvtOutput"></div>
+</section>
+
+<!-- VERIFICATION -->
+<section class="step" id="verification">
+  <h2>Numerical Verification</h2>
+  <p>Three structural invariants are checked on every refresh: orthogonality of $U$ and $V$, non-negativity of $\sigma_i$, and the unitarity of the dilation $U_A$.</p>
+  <div id="verify"></div>
+</section>
+
+<footer class="byline">
+  <p>Prepared by <strong>Syed Emad Uddin Shubha</strong></p>
+  <p><a href="https://syedshubha.com/">Portfolio</a> · <a href="https://syedshubha.com/blog/">Blog &amp; Notes</a> · <a href="#main-content">Back to top</a></p>
+</footer>
+</main>
+
+<script id="qsvt-theme-controls">
+(function () {
+  const root = document.documentElement;
+  if (!root) return;
+  const button = document.getElementById('themeToggleBtn');
+  const icon = document.getElementById('themeToggleIcon');
+  const label = document.getElementById('themeToggleLabel');
+  function syncThemeButton() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    button.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    button.setAttribute('title', button.getAttribute('aria-label'));
+  }
+  button.addEventListener('click', function () {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('syed_theme', next); } catch (_) { /* The visible theme still changes. */ }
+    syncThemeButton();
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key !== 'syed_theme') return;
+    if (event.newValue === 'light' || event.newValue === 'dark') {
+      root.setAttribute('data-theme', event.newValue);
+      syncThemeButton();
+    }
+  });
+  syncThemeButton();
+})();
+</script>
+
+<script>
+/* ============================================================
+   Numerical utilities
+   ============================================================ */
+const fmt = x => Math.abs(x) < 1e-10 ? "0.000" : x.toFixed(3);
+const fmt4 = x => Math.abs(x) < 1e-10 ? "0.0000" : x.toFixed(4);
+const rnd = () => +(Math.random()*1.6 - 0.8).toFixed(2);
+
+function zeros(m, n){ return Array.from({length:m},()=>Array(n).fill(0)); }
+function identity(n){ const I=zeros(n,n); for(let i=0;i<n;i++) I[i][i]=1; return I; }
+function transpose(M){
+  const m=M.length, n=M[0].length;
+  const T=zeros(n,m);
+  for(let i=0;i<m;i++) for(let j=0;j<n;j++) T[j][i]=M[i][j];
+  return T;
+}
+function matmul(A,B){
+  const m=A.length, n=B[0].length, p=B.length;
+  const C=zeros(m,n);
+  for(let i=0;i<m;i++) for(let j=0;j<n;j++) {
+    let s=0; for(let k=0;k<p;k++) s+=A[i][k]*B[k][j]; C[i][j]=s;
+  }
+  return C;
+}
+function matAdd(A,B){
+  const m=A.length, n=A[0].length, C=zeros(m,n);
+  for(let i=0;i<m;i++) for(let j=0;j<n;j++) C[i][j]=A[i][j]+B[i][j];
+  return C;
+}
+function matScale(A,s){ return A.map(r=>r.map(v=>v*s)); }
+function frob(M){ let s=0; M.forEach(r=>r.forEach(v=>s+=v*v)); return Math.sqrt(s); }
+
+function jacobiEig(Min){
+  const n = Min.length;
+  // Scale before iterating: convergence must be relative to the matrix, and
+  // forming theta*theta must not overflow for widely separated diagonals.
+  const scale = Math.max(...Min.flat().map(Math.abs));
+  if (scale === 0) return identity(n).map(vec => ({lam: 0, vec}));
+  const A = Min.map(row => row.map(x => x/scale));
+  const V = identity(n);
+  const tolerance = 8*Number.EPSILON*n;
+  for (let iter=0; iter<50*n*n; iter++){
+    let maxVal = 0, p=0, q=1;
+    for (let i=0;i<n;i++) for (let j=i+1;j<n;j++){
+      if (Math.abs(A[i][j])>maxVal){ maxVal=Math.abs(A[i][j]); p=i; q=j; }
+    }
+    if (maxVal <= tolerance) break;
+    const App=A[p][p], Aqq=A[q][q], Apq=A[p][q];
+    const theta = (Aqq - App)/(2*Apq);
+    // sign(0) must be +1 here: equal diagonals need a 45-degree rotation.
+    // Math.sign(0) would erase Apq without an orthogonal similarity transform.
+    const t = (theta < 0 ? -1 : 1)/(Math.abs(theta)+Math.hypot(theta,1));
+    const c = 1/Math.hypot(1,t), s = t*c;
+    A[p][p]=App-t*Apq; A[q][q]=Aqq+t*Apq;
+    A[p][q]=0; A[q][p]=0;
+    for (let i=0;i<n;i++){
+      if (i!==p && i!==q){
+        const Aip=A[i][p], Aiq=A[i][q];
+        A[i][p]=c*Aip - s*Aiq; A[p][i]=A[i][p];
+        A[i][q]=s*Aip + c*Aiq; A[q][i]=A[i][q];
+      }
+    }
+    for (let i=0;i<n;i++){
+      const Vip=V[i][p], Viq=V[i][q];
+      V[i][p]=c*Vip - s*Viq;
+      V[i][q]=s*Vip + c*Viq;
+    }
+  }
+  const out = [];
+  for (let i=0;i<n;i++) out.push({lam:A[i][i]*scale, vec:V.map(r=>r[i])});
+  out.sort((a,b)=>b.lam-a.lam);
+  return out;
+}
+
+function sqrtSPD(M){
+  const eigs = jacobiEig(M);
+  const n = M.length;
+  const R = zeros(n,n);
+  for (let k=0;k<n;k++){
+    const s = Math.sqrt(Math.max(0, eigs[k].lam));
+    const v = eigs[k].vec;
+    for (let i=0;i<n;i++) for (let j=0;j<n;j++) R[i][j] += s*v[i]*v[j];
+  }
+  return R;
+}
+
+function orthogonalize(v, basis){
+  // A second modified Gram-Schmidt pass removes residual projections when a
+  // candidate is almost parallel to an existing column.
+  const result = v.slice();
+  for (let pass=0;pass<2;pass++) for (const u of basis){
+    const dot = result.reduce((sum,x,i) => sum+x*u[i], 0);
+    for (let i=0;i<result.length;i++) result[i] -= dot*u[i];
+  }
+  return result;
+}
+
+function svd(A){
+  const m = A.length, n = A[0].length;
+  if (m < n){
+    const sub = svd(transpose(A));
+    return {U: sub.V, S: transpose(sub.S), V: sub.U, sigmas: sub.sigmas};
+  }
+  const scale = Math.max(...A.flat().map(Math.abs));
+  if (scale === 0) return {U: identity(m), S: zeros(m,n), V: identity(n), sigmas: Array(n).fill(0)};
+  const scaledA = A.map(row => row.map(x => x/scale));
+  const eigs = jacobiEig(matmul(transpose(scaledA), scaledA));
+  const pairs = eigs.map(e => ({
+    v: e.vec.slice(),
+    Av: scaledA.map(row => row.reduce((sum,x,k) => sum+x*e.vec[k], 0))
+  }));
+  const tolerance = 32*Number.EPSILON*Math.max(m,n)*Math.hypot(...scaledA.flat());
+  // A^T A squares the condition number. Refine its directions with one-sided
+  // Jacobi rotations of Av, keeping V in step, to resolve small nonzero modes
+  // without subtracting nearly equal squared singular values.
+  for (let sweep=0;sweep<30;sweep++){
+    let rotated = false;
+    for (let p=0;p<n;p++) for (let q=p+1;q<n;q++){
+      const P=pairs[p], Q=pairs[q];
+      const np=Math.hypot(...P.Av), nq=Math.hypot(...Q.Av);
+      if (np<=tolerance || nq<=tolerance) continue;
+      const cross=P.Av.reduce((sum,x,i) => sum+x*Q.Av[i], 0);
+      if (Math.abs(cross)<=8*Number.EPSILON*np*nq) continue;
+      const theta=(nq*nq-np*np)/(2*cross);
+      const t=(theta<0 ? -1 : 1)/(Math.abs(theta)+Math.hypot(theta,1));
+      const c=1/Math.hypot(1,t), sn=t*c;
+      for (const key of ['Av','v']) for (let i=0;i<P[key].length;i++){
+        const x=P[key][i], y=Q[key][i];
+        P[key][i]=c*x-sn*y; Q[key][i]=sn*x+c*y;
+      }
+      rotated = true;
+    }
+    if (!rotated) break;
+  }
+  // ||Av|| avoids spurious sqrt(epsilon) singular values from roundoff-sized
+  // positive eigenvalues of A^T A for a rank-deficient matrix.
+  pairs.sort((a,b) => Math.hypot(...b.Av)-Math.hypot(...a.Av));
+  const active = [], inactive = [];
+  for (const pair of pairs){
+    const u = orthogonalize(pair.Av, active.map(item => item.u));
+    const sigma = Math.hypot(...u);
+    if (sigma > tolerance){
+      active.push({v: pair.v, u: u.map(x => x/sigma), sigma: sigma*scale});
+    } else {
+      inactive.push({v: pair.v, sigma: 0});
+    }
+  }
+  active.sort((a,b) => b.sigma-a.sigma);
+  const ordered = active.concat(inactive);
+  const Ucols = active.map(item => item.u), sigmas = ordered.map(item => item.sigma);
+  // Complete the null space after all nonzero singular directions, retaining
+  // full orthogonal U and V for square, tall, wide and zero-rank inputs.
+  for (let i=0;Ucols.length<m && i<m;i++){
+    const candidate = Array(m).fill(0); candidate[i] = 1;
+    const u = orthogonalize(candidate, Ucols);
+    const norm = Math.hypot(...u);
+    if (norm > 32*Number.EPSILON*m) Ucols.push(u.map(x => x/norm));
+  }
+  const U = transpose(Ucols), V = transpose(ordered.map(pair => pair.v));
+  const S = zeros(m,n);
+  for (let i=0;i<n;i++) S[i][i] = sigmas[i];
+  return {U, S, V, sigmas};
+}
+
+function specNorm(A){
+  if (!A.length || !A[0].length) return 0;
+  return svd(A).sigmas[0];
+}
+
+function blockEncode(A, decomposition=svd(A)){
+  const m=A.length, n=A[0].length;
+  const {U,V,sigmas} = decomposition;
+  const alpha = sigmas[0] || 1; // Any positive alpha encodes the zero matrix.
+  const B = A.map(row => row.map(x => x/alpha));
+  // Use the same singular spectrum on both sides. Independently taking
+  // sqrt(I-BB^T) and sqrt(I-B^TB) magnifies roundoff near sigma/alpha=1.
+  const defects = sigmas.map(s => Math.sqrt(Math.max(0, (1-s/alpha)*(1+s/alpha))));
+  function defectRoot(basis, dimension){
+    const root = zeros(dimension,dimension);
+    for (let k=0;k<dimension;k++){
+      const d = k<defects.length ? defects[k] : 1;
+      for (let i=0;i<dimension;i++) for (let j=0;j<dimension;j++) root[i][j] += d*basis[i][k]*basis[j][k];
+    }
+    return root;
+  }
+  const sqM = defectRoot(U,m), sqN = defectRoot(V,n);
+  const UA = zeros(m+n,m+n);
+  for (let i=0;i<m;i++){
+    for (let j=0;j<n;j++) UA[i][j] = B[i][j];
+    for (let j=0;j<m;j++) UA[i][n+j] = sqM[i][j];
+  }
+  for (let i=0;i<n;i++){
+    for (let j=0;j<n;j++) UA[m+i][j] = sqN[i][j];
+    for (let j=0;j<m;j++) UA[m+i][n+j] = -B[j][i];
+  }
+  return {alpha,B,UA};
+}
+
+/* ============================================================
+   Complex numbers and 2x2 matrices for QSP
+   ============================================================ */
+const cZero = { re: 0, im: 0 };
+function cAdd(a, b){ return { re: a.re + b.re, im: a.im + b.im }; }
+function cSub(a, b){ return { re: a.re - b.re, im: a.im - b.im }; }
+function cMul(a, b){ return { re: a.re*b.re - a.im*b.im, im: a.re*b.im + a.im*b.re }; }
+function cExp(theta){ return { re: Math.cos(theta), im: Math.sin(theta) }; }
+function cAbs2(a){ return a.re*a.re + a.im*a.im; }
+function cConj(a){ return { re: a.re, im: -a.im }; }
+
+function mul2x2(A, B){
+  return [
+    [cAdd(cMul(A[0][0], B[0][0]), cMul(A[0][1], B[1][0])),
+     cAdd(cMul(A[0][0], B[0][1]), cMul(A[0][1], B[1][1]))],
+    [cAdd(cMul(A[1][0], B[0][0]), cMul(A[1][1], B[1][0])),
+     cAdd(cMul(A[1][0], B[0][1]), cMul(A[1][1], B[1][1]))]
+  ];
+}
+
+function makeS(phi){
+  return [[ cExp(phi), cZero ], [ cZero, cExp(-phi) ]];
+}
+
+function makeW(x){
+  const sqx = Math.sqrt(Math.max(0, 1 - x*x));
+  return [[ {re:x, im:0}, {re:0, im:sqx} ],
+          [ {re:0, im:sqx}, {re:x, im:0} ]];
+}
+
+function qspProduct(phi, x){
+  const W = makeW(x);
+  let U = makeS(phi[0]);
+  for (let k=1; k<phi.length; k++){
+    U = mul2x2(U, W);
+    U = mul2x2(U, makeS(phi[k]));
+  }
+  return U;
+}
+
+function qspLoss(phi, polyFn, samples){
+  let L = 0;
+  for (const x of samples){
+    const U = qspProduct(phi, x);
+    const top = U[0][0];
+    const target = polyFn(x);
+    const dr = top.re - target;
+    const di = top.im;
+    L += dr*dr + di*di;
+  }
+  return L / samples.length;
+}
+
+/* QSP full-entry feasibility: exact decimal-rational obstruction witnesses.
+   A passed finite probe set is never treated as a sufficient certificate. */
+const QSP_MAX_DEGREE = 12;
+function qspGcd(a,b){ a=a<0n?-a:a; b=b<0n?-b:b; while(b){const r=a%b;a=b;b=r;} return a; }
+function qspRat(n,d=1n){ if(d<0n){n=-n;d=-d;} const g=qspGcd(n,d);return {n:n/g,d:d/g}; }
+function qspRatAdd(a,b){return qspRat(a.n*b.d+b.n*a.d,a.d*b.d);}
+function qspRatMul(a,b){return qspRat(a.n*b.n,a.d*b.d);}
+function qspRatText(a){return a.d===1n ? String(a.n) : `${a.n}/${a.d}`;}
+function qspRatNumber(a){
+  const sign=a.n<0n?-1:1,n=String(a.n<0n?-a.n:a.n),d=String(a.d);
+  const ns=n.slice(0,16),ds=d.slice(0,16);
+  return sign*(Number(ns)/Number(ds))*10**((n.length-ns.length)-(d.length-ds.length));
+}
+function qspDecimalRat(s){
+  s=String(s).trim().toLowerCase();
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/.test(s)) throw Error('Use finite decimal coefficients, separated by commas.');
+  if(s.length>128 || !Number.isFinite(Number(s))) throw Error('Each coefficient must be a finite decimal of at most 128 characters.');
+  const [mant,ex='0']=s.split('e'), e=Number(ex), parts=mant.split('.');
+  if(Math.abs(e)>324) throw Error('Decimal exponents must lie between -324 and 324.');
+  let n=BigInt((parts[0]||'0')+(parts[1]||'')), power=e-(parts[1]||'').length;
+  return power>=0?qspRat(n*10n**BigInt(power)):qspRat(n,10n**BigInt(-power));
+}
+function qspRatEval(coeffs,x){let v=qspRat(0n);for(let i=coeffs.length-1;i>=0;i--)v=qspRatAdd(qspRatMul(v,x),coeffs[i]);return v;}
+function qspAbsCmpOne(v){const n=v.n<0n?-v.n:v.n;return n<v.d?-1:n>v.d?1:0;}
+function parseQspCoefficients(text){
+  try{
+    const tokens=String(text).split(',').map(s=>s.trim());
+    if(tokens.length>128)throw Error('Too many coefficients.');
+    const exact=tokens.map(qspDecimalRat);
+    while(exact.length>1 && exact[exact.length-1].n===0n){exact.pop();tokens.pop();}
+    const coeffs=tokens.map(Number);
+    if(exact.some((v,i)=>v.n!==0n && coeffs[i]===0))throw Error('A nonzero coefficient underflows browser arithmetic. Rescale or use fewer decimal places.');
+    return {valid:true,coeffs,exact,degree:exact.length-1};
+  }catch(e){return {valid:false,error:e.message};}
+}
+function qspChebyshevCoefficients(d){
+  if(d===0)return [1];let a=[1],b=[0,1];
+  for(let k=2;k<=d;k++){const c=Array(k+1).fill(0);for(let i=0;i<b.length;i++)c[i+1]+=2*b[i];for(let i=0;i<a.length;i++)c[i]-=a[i];a=b;b=c;}
+  return b;
+}
+function qspKnownPhases(exact){
+  const d=exact.length-1,t=qspChebyshevCoefficients(d);
+  for(const sign of [1,-1])if(exact.every((v,i)=>v.n===BigInt(sign*t[i])*v.d)){
+    const phi=Array(d+1).fill(0);if(sign<0)phi[0]=Math.PI;
+    return {phi,reason:`P = ${sign<0?'-':''}T_${d}; W(x)^d gives T_${d}(x).`};
+  }
+  if(d===3 && exact.every((v,i)=>v.n===BigInt(i===3?1:0)*v.d))return {phi:[0,Math.PI/3,-Math.PI/3,0],reason:'P=x^3 has the analytic phases (0, pi/3, -pi/3, 0).'};
+  return null;
+}
+function analyzeQspTarget(coeffs, exactInput=null){
+  let exact;
+  try{
+    if(!Array.isArray(coeffs)||!coeffs.length||coeffs.some(c=>!Number.isFinite(c)))throw Error('Coefficients must be a nonempty finite real array.');
+    exact=exactInput?exactInput.slice():coeffs.map(c=>qspDecimalRat(String(c)));
+    while(exact.length>1&&exact[exact.length-1].n===0n)exact.pop();
+  }catch(e){return {status:'invalid',message:e.message};}
+  const degree=exact.length-1, parity=degree%2;
+  if(degree>QSP_MAX_DEGREE)return {status:'unsupported',degree,message:`Degree ${degree} exceeds this browser demonstration's limit of ${QSP_MAX_DEGREE}. This is a resource limit, not a mathematical impossibility.`};
+  const wrong=exact.findIndex((v,i)=>i%2!==parity&&v.n!==0n);
+  if(wrong>=0)return {status:'infeasible',degree,code:'parity',message:`The nonzero x^${wrong} coefficient violates the required ${parity?'odd':'even'} parity.`,witness:{coefficient:wrong,value:qspRatText(exact[wrong])}};
+  const endpoint=qspRatEval(exact,qspRat(1n)), negative=qspRatEval(exact,qspRat(-1n));
+  const gap=v=>qspRat(v.d-(v.n<0n?-v.n:v.n),v.d);
+  const gapPlus=gap(endpoint),gapMinus=gap(negative);
+  const floorExact=qspRatMul(qspRatAdd(qspRatMul(gapPlus,gapPlus),qspRatMul(gapMinus,gapMinus)),qspRat(1n,26n));
+  const endpointFloor=qspRatNumber(floorExact);
+  function failure(code,x,v,message){return {status:'infeasible',degree,code,message,witness:{x:qspRatText(x),value:qspRatText(v)},endpointLossLowerBound:endpointFloor,endpointLossLowerBoundExact:qspRatText(floorExact)};}
+  if(qspAbsCmpOne(endpoint)!==0)return failure('endpoint',qspRat(1n),endpoint,`At x=1, P(1)=${qspRatText(endpoint)}, but |U00(1)|=1 for every phase vector. Exact full-entry synthesis is impossible.`);
+  if(parity===0 && qspAbsCmpOne(exact[0])!==0)return failure('origin',qspRat(0n),exact[0],`Even-length sequences require |P(0)|=1; here P(0)=${qspRatText(exact[0])}.`);
+  for(let k=-31;k<=31;k++){
+    const x=qspRat(BigInt(k),32n),v=qspRatEval(exact,x);
+    if(qspAbsCmpOne(v)>0)return failure('interval',x,v,`The interval bound fails: P(${qspRatText(x)})=${qspRatText(v)}, whose magnitude exceeds 1.`);
+  }
+  const exterior=[[9,8],[5,4],[3,2],[2,1],[3,1],[4,1],[8,1],[16,1],[32,1],[64,1]];
+  for(const [n,d] of exterior){const x=qspRat(BigInt(n),BigInt(d)),v=qspRatEval(exact,x);if(qspAbsCmpOne(v)<0)return failure('exterior',x,v,`The polynomial-completion condition requires |P(x)|>=1 outside [-1,1], but P(${qspRatText(x)})=${qspRatText(v)}.`);}
+  if(parity===0){
+    const imaginary=exact.map((v,i)=>i%4===2?qspRat(-v.n,v.d):v);
+    for(const [n,d] of [[1,8],[1,4],[1,2],[3,4],[1,1],[3,2],[2,1],[4,1],[8,1]]){
+      const y=qspRat(BigInt(n),BigInt(d)),v=qspRatEval(imaginary,y);
+      if(qspAbsCmpOne(v)<0)return failure('imaginary-axis',y,v,`For even degree, |P(iy)|>=1 is necessary. At y=${qspRatText(y)}, P(iy)=${qspRatText(v)}.`);
+    }
+  }
+  const known=qspKnownPhases(exact);
+  if(known)return {status:'feasible-known',degree,knownPhases:known.phi,message:known.reason,endpointLossLowerBound:0};
+  return {status:'unconfirmed',degree,endpointLossLowerBound:endpointFloor,message:'No obstruction was found at the exact rational probes. Feasibility over the complete real and imaginary domains is not certified. Numerical optimization may be attempted.'};
+}
+function qspNumericalValidation(phi,polyFn){
+  if(!Array.isArray(phi)||!phi.length||phi.some(v=>!Number.isFinite(v)))return {valid:false,sampleCount:0,maxError:Infinity,error:'The phase vector contains a nonfinite value or is empty.'};
+  let maxError=0,maxImaginary=0,worstX=0;
+  for(let i=0;i<=256;i++){
+    const x=-1+2*i/256,t=qspProduct(phi,x)[0][0],target=polyFn(x),e=Math.hypot(t.re-target,t.im);
+    if(!Number.isFinite(target)||!Number.isFinite(t.re)||!Number.isFinite(t.im)||!Number.isFinite(e))return {valid:false,sampleCount:i+1,maxError:Infinity,error:`Nonfinite arithmetic at x=${x}.`};
+    if(e>maxError){maxError=e;worstX=x;}maxImaginary=Math.max(maxImaginary,Math.abs(t.im));
+  }
+  return {valid:true,sampleCount:257,maxError,maxImaginary,worstX};
+}
+function solveQspTarget(poly){
+  if(poly.valid===false)return {status:'invalid',feasibility:{status:'invalid',message:poly.error},phi:null};
+  const feasibility=analyzeQspTarget(poly.coeffs,poly.exact);
+  if(['invalid','unsupported','infeasible'].includes(feasibility.status))return {status:feasibility.status,feasibility,phi:null};
+  const result=findAngles(poly.fn,feasibility.degree,feasibility.knownPhases||poly.presetAngles);
+  const validation=qspNumericalValidation(result.phi,poly.fn);
+  if(!validation.valid || !Number.isFinite(result.loss))return {...result,phi:null,feasibility,validation,status:'numerical-error'};
+  return {...result,feasibility,validation,status:validation.maxError<=1e-5?'numerical-fit':'not-converged'};
+}
+
+
+/* Gradient descent (Adam) for phase-angle search.
+   Multi-start: zeros + small Chebyshev guess + random.
+   Caches results per polynomial.                              */
+const _angleCache = {};
+
+function findAngles(polyFn, degree, presetAngles){
+  const n = degree + 1;
+  const N = 25;
+  const samples = [];
+  for (let i=0;i<=N;i++) samples.push(-1 + 2*i/N);
+
+  // Quick path: known preset angles
+  if (presetAngles && presetAngles.length === n){
+    const loss = qspLoss(presetAngles, polyFn, samples);
+    if (loss < 1e-4) return { phi: presetAngles.slice(), loss, iters: 0 };
+  }
+
+  const inits = [
+    Array(n).fill(0),
+    Array(n).fill(0).map((_, i) => i % 2 === 0 ? 0 : 0.3),
+    Array(n).fill(0).map((_, i) => Math.sin((i+1)*12.9898)*Math.PI/2),
+  ];
+
+  let bestPhi = null, bestLoss = Infinity, bestIters = 0;
+
+  for (const init of inits){
+    let phi = init.slice();
+    const m = Array(n).fill(0), v = Array(n).fill(0);
+    const beta1 = 0.9, beta2 = 0.999, eps_a = 1e-8;
+    const eps_grad = 1e-5;
+    const lr = 0.05;
+    const maxIter = 500;
+
+    let completed=0;
+    for (let iter=1; iter<=maxIter; iter++){
+      completed=iter;
+      const grad = Array(n).fill(0);
+      for (let k=0; k<n; k++){
+        const phi_p = phi.slice(); phi_p[k] += eps_grad;
+        const phi_m = phi.slice(); phi_m[k] -= eps_grad;
+        grad[k] = (qspLoss(phi_p, polyFn, samples) - qspLoss(phi_m, polyFn, samples)) / (2 * eps_grad);
+      }
+      for (let k=0; k<n; k++){
+        m[k] = beta1 * m[k] + (1 - beta1) * grad[k];
+        v[k] = beta2 * v[k] + (1 - beta2) * grad[k] * grad[k];
+        const m_hat = m[k] / (1 - Math.pow(beta1, iter));
+        const v_hat = v[k] / (1 - Math.pow(beta2, iter));
+        phi[k] -= lr * m_hat / (Math.sqrt(v_hat) + eps_a);
+      }
+      if (iter % 100 === 0){
+        const cur = qspLoss(phi, polyFn, samples);
+        if (cur < 1e-10) break;
+      }
+    }
+    const L = qspLoss(phi, polyFn, samples);
+    if (L < bestLoss){
+      bestLoss = L;
+      bestPhi = phi.slice();
+      bestIters = completed;
+    }
+    if (bestLoss < 1e-8) break;
+  }
+
+  // wrap phases into (-pi, pi]
+  bestPhi = bestPhi.map(a => {
+    let r = a % (2*Math.PI);
+    if (r > Math.PI) r -= 2*Math.PI;
+    if (r <= -Math.PI) r += 2*Math.PI;
+    return r;
+  });
+
+  return { phi: bestPhi, loss: bestLoss, iters: bestIters };
+}
+
+/* ============================================================
+   Polynomials
+   ============================================================ */
+const POLYS = {
+  identity:    { coeffs:[0,1],            label: 'P(x) = x',
+                 fn: x => x, degree: 1, presetAngles: [0,0] },
+  t3:          { coeffs:[0,-3,0,4],       label: 'P(x) = 4x^{3} - 3x',
+                 fn: x => 4*x*x*x - 3*x, degree: 3, presetAngles: [0,0,0,0] },
+  amp:         { coeffs:[0,1.5,0,-0.5],   label: 'P(x) = (3x - x^{3})/2',
+                 fn: x => (3*x - x*x*x)/2, degree: 3 },
+  t5:          { coeffs:[0,5,0,-20,0,16], label: 'P(x) = 16x^{5} - 20x^{3} + 5x',
+                 fn: x => 16*Math.pow(x,5) - 20*Math.pow(x,3) + 5*x, degree: 5,
+                 presetAngles: [0,0,0,0,0,0] },
+  signApprox:  { coeffs:[0, 15/8, 0, -10/8, 0, 3/8],
+                 label: 'P(x) = (15x - 10x^{3} + 3x^{5})/8',
+                 fn: x => (15*x - 10*Math.pow(x,3) + 3*Math.pow(x,5))/8, degree: 5 }
+};
+
+function inferDegree(coeffs){
+  for (let i=coeffs.length-1; i>=0; i--){
+    if (coeffs[i] !== 0) return i;
+  }
+  return 0;
+}
+
+function getPoly(){
+  const sel = document.getElementById('polySelect').value;
+  document.getElementById('customPolyWrap').style.display = sel==='custom' ? 'inline' : 'none';
+  if (sel === 'custom'){
+    const raw=document.getElementById('customCoeffs').value;
+    const parsed=parseQspCoefficients(raw);
+    if(!parsed.valid)return {key:'invalid:'+raw,valid:false,error:parsed.error,fn:()=>NaN,coeffs:[],degree:0,label:'Invalid coefficients'};
+    const {coeffs,exact,degree}=parsed;
+    return {key:'custom:'+raw,valid:true,coeffs,exact,degree,presetAngles:null,
+      label:'P(x) = '+(coeffs.map((c,i)=>{
+        if(exact[i].n===0n)return '';
+        const term=i===0?`${c}`:i===1?`${c}x`:`${c}x^{${i}}`;
+        return (c>=0?'+':'')+term;
+      }).filter(Boolean).join(' ')||'0'),
+      fn:x=>coeffs.reduceRight((sum,c)=>sum*x+c,0)};
+  }
+  return Object.assign({key:sel,valid:true},POLYS[sel]);
+}
+
+/* ============================================================
+   UI: dynamic matrix input
+   ============================================================ */
+function rebuildMatrix(){
+  const m = +document.getElementById('dimM').value;
+  const n = +document.getElementById('dimN').value;
+  const grid = document.getElementById('matrixInput');
+  grid.style.gridTemplateColumns = `repeat(${n}, minmax(0, 80px))`;
+  const defaults = {
+    '2,2': [[0.6,0.2],[0.3,0.8]],
+    '2,3': [[0.6,0.2,0.4],[0.3,0.8,-0.1]],
+    '3,2': [[0.6,0.2],[0.3,0.8],[-0.1,0.4]],
+    '3,3': [[0.6,0.2,0.1],[0.3,0.8,-0.2],[-0.1,0.4,0.5]]
+  };
+  const init = defaults[`${m},${n}`];
+  let html = '';
+  for (let i=0;i<m;i++) for (let j=0;j<n;j++){
+    html += `<input type="number" step="0.1" value="${init[i][j]}" id="a${i}_${j}" aria-label="Matrix A, row ${i+1}, column ${j+1}">`;
+  }
+  grid.innerHTML = html;
+  document.querySelectorAll('#matrixInput input').forEach(el => el.addEventListener('input', update));
+  update();
+}
+
+function readA(){
+  const m = +document.getElementById('dimM').value;
+  const n = +document.getElementById('dimN').value;
+  const A = zeros(m,n);
+  for (let i=0;i<m;i++) for (let j=0;j<n;j++){
+    A[i][j] = +document.getElementById(`a${i}_${j}`).value;
+  }
+  return A;
+}
+
+function preset(kind){
+  const m = +document.getElementById('dimM').value;
+  const n = +document.getElementById('dimN').value;
+  const A = zeros(m,n);
+  if (kind === 'identity'){
+    for (let i=0;i<Math.min(m,n);i++) A[i][i]=1;
+  } else if (kind === 'rank1'){
+    const u = Array.from({length:m},(_,i)=>0.5+0.2*i);
+    const v = Array.from({length:n},(_,j)=>0.4+0.3*j);
+    for (let i=0;i<m;i++) for (let j=0;j<n;j++) A[i][j] = +(u[i]*v[j]).toFixed(2);
+  } else if (kind === 'orth'){
+    if (m===2 && n===2){ A[0][0]=Math.cos(Math.PI/6); A[0][1]=-Math.sin(Math.PI/6);
+                         A[1][0]=Math.sin(Math.PI/6); A[1][1]=Math.cos(Math.PI/6); }
+    else if (m===3 && n===3){ A[0][0]=1; A[1][1]=Math.cos(0.4); A[1][2]=-Math.sin(0.4);
+                              A[2][1]=Math.sin(0.4); A[2][2]=Math.cos(0.4); }
+    else { for (let i=0;i<Math.min(m,n);i++) A[i][i]=1; }
+  } else if (kind === 'asym'){
+    const data = [[1.2,0.3,-0.2],[-0.4,0.7,0.5],[0.1,-0.3,0.9]];
+    for (let i=0;i<m;i++) for (let j=0;j<n;j++) A[i][j] = data[i][j];
+  } else {
+    for (let i=0;i<m;i++) for (let j=0;j<n;j++) A[i][j] = rnd();
+  }
+  for (let i=0;i<m;i++) for (let j=0;j<n;j++){
+    document.getElementById(`a${i}_${j}`).value = A[i][j];
+  }
+  update();
+}
+
+/* ============================================================
+   Display helpers
+   ============================================================ */
+function matToTex(M, name){
+  const rows = M.map(r => r.map(fmt).join(' & ')).join(' \\\\ ');
+  return `${name} = \\begin{bmatrix} ${rows} \\end{bmatrix}`;
+}
+function matToBlock(M){
+  const cols = M[0].length;
+  const w = cols >= 5 ? 7 : 8;
+  return M.map(r=>r.map(v=>fmt(v).padStart(w)).join('  ')).join('\n');
+}
+function fmtC(c, digits = 4){
+  const re = c.re, im = c.im;
+  if (Math.abs(im) < 1e-5) return re.toFixed(digits);
+  if (Math.abs(re) < 1e-5) return (im>=0 ? im.toFixed(digits) : im.toFixed(digits)) + 'i';
+  const sign = im >= 0 ? ' + ' : ' − ';
+  return re.toFixed(digits) + sign + Math.abs(im).toFixed(digits) + 'i';
+}
+
+function detSquare(A){
+  const n = A.length;
+  if (n===2) return A[0][0]*A[1][1] - A[0][1]*A[1][0];
+  if (n===3){
+    return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])
+         - A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])
+         + A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]);
+  }
+  return 0;
+}
+
+/* ============================================================
+   Main update routine and Stage III orchestration
+   ============================================================ */
+let _currentAngles = null;
+let _currentPoly = null;
+
+let _qspRequest = 0;
+function onPolyChange(){
+  _qspRequest++;
+  _currentAngles = null;
+  document.getElementById('optStatus').textContent='';
+  document.getElementById('optProgress').style.width='0%';
+  update();
+}
+function renderFeasibility(poly){
+  const a=poly.valid===false?{status:'invalid',message:poly.error}:analyzeQspTarget(poly.coeffs,poly.exact);
+  const box=document.getElementById('qspFeasibility');
+  box.textContent=`${a.status}: ${a.message}`;
+  if(a.code==='endpoint')box.textContent+=` Endpoint contribution alone gives a 26-point mean-square-loss lower bound of ${a.endpointLossLowerBoundExact.length<60?a.endpointLossLowerBoundExact:'a positive exact rational (too long to display here)'}.`;
+  return a;
+}
+function runOptimisation(){
+  const poly=getPoly(),request=++_qspRequest;
+  const status=document.getElementById('optStatus'),bar=document.getElementById('optProgress');
+  const feasibility=renderFeasibility(poly);
+  if(['invalid','unsupported','infeasible'].includes(feasibility.status)){
+    _currentAngles={status:feasibility.status,feasibility,phi:null};_currentPoly=poly;
+    status.textContent=feasibility.status==='infeasible'?'Infeasible in the full-entry convention. Optimization was not run.':feasibility.message;
+    bar.style.width='0%';renderAngles();renderQspProduct();return;
+  }
+  status.textContent='Running numerical phase search…';bar.style.width='15%';
+  setTimeout(()=>{
+    if(request!==_qspRequest || getPoly().key!==poly.key)return;
+    const t0=performance.now(),result=solveQspTarget(poly),elapsed=performance.now()-t0;
+    if(request!==_qspRequest)return;
+    _angleCache[poly.key]=result;_currentAngles=result;_currentPoly=poly;
+    bar.style.width='100%';
+    status.textContent=result.status==='numerical-error' ? 'Numerical arithmetic failed. No phase candidate is displayed, and this is not an infeasibility verdict.' : result.status==='numerical-fit'
+      ? `Numerical fit in ${elapsed.toFixed(0)} ms; validation-grid max error ${result.validation.maxError.toExponential(3)}. This is not a proof of exact synthesis.`
+      : `Search did not converge to the requested tolerance; validation-grid max error ${result.validation.maxError.toExponential(3)}. This does not establish infeasibility.`;
+    renderAngles();renderQspProduct();
+    if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+    setTimeout(()=>{if(request===_qspRequest)bar.style.width='0%';},800);
+  },30);
+}
+
+function renderAngles(){
+  if (!_currentAngles || !_currentPoly || !_currentAngles.phi){
+    document.getElementById('anglesOutput').innerHTML = '<p class="small">No phase candidate is displayed. Check feasibility above, then run the numerical search if permitted.</p>';
+    return;
+  }
+  const phi = _currentAngles.phi;
+  const rows = phi.map((p, k) => `
+    <tr>
+      <td>$\\phi_{${k}}$</td>
+      <td>${p.toFixed(5)}</td>
+      <td>$${(p/Math.PI).toFixed(4)}\\,\\pi$</td>
+      <td>${(p*180/Math.PI).toFixed(2)}°</td>
+    </tr>`).join('');
+  const lossDisplay = _currentAngles.loss < 1e-8 ? '&lt; 10⁻⁸' : _currentAngles.loss.toExponential(3);
+  const goodBad = _currentAngles.loss < 1e-3 ? 'good' : 'bad';
+  document.getElementById('anglesOutput').innerHTML = `
+    <table class="mini">
+      <tr><th>index</th><th>radians</th><th>multiples of $\\pi$</th><th>degrees</th></tr>
+      ${rows}
+    </table>
+    <p>Number of angles: $d+1 = ${phi.length}$ &nbsp;·&nbsp; Final empirical loss: <span class="${goodBad}">${lossDisplay}</span>.</p>
+    <p class="small">${phi.every(a=>Math.abs(a)<1e-4) ?
+      '<strong>All phases are zero</strong>: this is the signature of a Chebyshev polynomial $T_d$, since $W(x)^d$ already produces $\\cos(d\\arccos x)$ in its $(1,1)$ entry.' :
+      'These are numerical phase candidates. Inspect their full complex residual and the independent validation grid.'}</p>`;
+}
+
+function renderQspProduct(){
+  if (!_currentAngles || !_currentPoly || !_currentAngles.phi){
+    document.getElementById('qspProductMatrix').innerHTML='';
+    document.getElementById('qspVerifyTable').innerHTML='';
+    return;
+  }
+  const x = +document.getElementById('qspX').value;
+  document.getElementById('qspXVal').textContent = `x = ${x.toFixed(2)}`;
+
+  const U = qspProduct(_currentAngles.phi, x);
+  const target = _currentPoly.fn(x);
+  const top = U[0][0];
+
+  const matrixHtml =
+`<div class="matrix">U_φ(${x.toFixed(2)}) = [[ <span class="matrix-highlight">${fmtC(U[0][0])}</span>,   ${fmtC(U[0][1])} ],
+              [ ${fmtC(U[1][0])},   ${fmtC(U[1][1])} ]]</div>
+<table class="mini" style="margin-top:8px">
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>$[U_{\\vec\\phi}(x)]_{1,1}$</td><td>${fmtC(top)}</td></tr>
+<tr><td>$P(x)$</td><td>${target.toFixed(6)}</td></tr>
+<tr><td>$|[U_{\\vec\\phi}(x)]_{1,1}-P(x)|$</td><td>${Math.hypot(top.re-target, top.im).toExponential(2)}</td></tr>
+</table>`;
+  document.getElementById('qspProductMatrix').innerHTML = matrixHtml;
+
+  // verification table across the interval
+  const samples = [-1, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1];
+  const verifyRows = samples.map(xs => {
+    const Us = qspProduct(_currentAngles.phi, xs);
+    const t = Us[0][0];
+    const tg = _currentPoly.fn(xs);
+    const err = Math.hypot(t.re - tg, t.im);
+    const cls = err < 1e-3 ? 'good' : (err < 1e-1 ? '' : 'bad');
+    return `<tr>
+      <td>${xs.toFixed(2)}</td>
+      <td>${fmtC(t)}</td>
+      <td>${tg.toFixed(5)}</td>
+      <td class="${cls}">${err.toExponential(2)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('qspVerifyTable').innerHTML = `
+    <table class="mini">
+      <tr><th>$x$</th><th>$[U_{\\vec\\phi}(x)]_{1,1}$</th><th>$P(x)$</th><th>error</th></tr>
+      ${verifyRows}
+    </table>
+    <p class="small">These are sampled numerical errors. A residual can result from an unsuccessful optimizer even when exact phases exist. Touching $\\pm1$ inside the interval is allowed; Chebyshev polynomials provide exact examples.</p>`;
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+function update(){
+  const A = readA();
+  const m = A.length, n = A[0].length;
+  const {U, S, V, sigmas} = svd(A);
+  const Vt = transpose(V);
+  const {alpha, B, UA} = blockEncode(A, {U, S, V, sigmas});
+
+  /* Quick facts */
+  const detStr = (m===n) ? `<tr><th>$\\det A$</th><td>${fmt(detSquare(A))}</td></tr>` : '';
+  document.getElementById('quickfacts').innerHTML = `
+    <table class="mini">
+      <tr><th>Dimensions</th><td>${m} × ${n}</td></tr>
+      ${detStr}
+      <tr><th>$\\lVert A\\rVert_F$ (Frobenius)</th><td>${fmt(frob(A))}</td></tr>
+      <tr><th>$\\lVert A\\rVert_2$ (spectral)</th><td>${fmt(specNorm(A))}</td></tr>
+      <tr><th>Singular values</th><td>${sigmas.map((s,i)=>`$\\sigma_{${i+1}}=${fmt(s)}$`).join(',&nbsp; ')}</td></tr>
+      <tr><th>Sub-normalisation $\\alpha$</th><td>${sigmas[0] === 0 ? '$\\alpha = 1$ (zero matrix)' : `$\\alpha = \\lVert A\\rVert_2 = ${fmt(alpha)}$`}</td></tr>
+      <tr><th>Rank (numerical)</th><td>${sigmas.filter(s=>s>0).length}</td></tr>
+    </table>`;
+
+  /* Stage I */
+  document.getElementById('svdOutput').innerHTML = `
+    <div class="grid2">
+      <div>
+        $$ ${matToTex(U,'U')} $$
+        $$ ${matToTex(S,'\\Sigma')} $$
+        $$ ${matToTex(Vt,'V^{\\dagger}')} $$
+      </div>
+      <div>
+        <h3>Reconstruction $U\\,\\Sigma\\,V^{\\dagger}$</h3>
+        $$ ${matToTex(matmul(matmul(U,S),Vt),'')} $$
+        <p>The reconstruction reproduces $A$ to machine precision.</p>
+        <h3>Geometric interpretation</h3>
+        <p>$V^{\\dagger}$ aligns the input with the principal directions of $A$;
+        $\\Sigma$ scales each direction by $\\sigma_i$
+        (${sigmas.map(s=>`<span class="pill">σ=${fmt(s)}</span>`).join('')});
+        $U$ rotates the result into the output subspace.</p>
+      </div>
+    </div>`;
+
+  /* Stage II */
+  const dim = m + n;
+
+  document.getElementById('blockOutput').innerHTML = `
+    <div class="grid2">
+      <div>
+        <h3>Sub-normalised block $B = A/\\alpha$</h3>
+        $$ ${matToTex(B, 'B')} $$
+        <p>$\\lVert B\\rVert_2 = ${fmt(specNorm(B))}\\;(\\le 1$, as required).</p>
+      </div>
+      <div>
+        <h3>Unitary dilation $U_A \\in \\mathbb{R}^{${dim}\\times${dim}}$</h3>
+        <div class="matrix">${matToBlock(UA)}</div>
+        <p>The upper-left $${m}\\times${n}$ block reproduces $B$.</p>
+      </div>
+    </div>`;
+
+  /* Stage III: validate the requested target before fitting or displaying it. */
+  const poly=getPoly();
+  document.getElementById('polyDisplay').textContent=poly.valid===false?'Invalid coefficients':`$$ ${poly.label} $$`;
+  const feasibility=renderFeasibility(poly);
+  if(poly.valid!==false)drawPoly(poly,sigmas,alpha);
+  else document.getElementById('polyPlot').innerHTML='';
+  _currentPoly=poly;
+  _currentAngles=_angleCache[poly.key]||null;
+  if(!_currentAngles && feasibility.status==='feasible-known'){
+    _currentAngles=solveQspTarget(poly);_angleCache[poly.key]=_currentAngles;
+  }
+  renderAngles();renderQspProduct();
+  if(poly.valid===false || feasibility.status==='unsupported' || feasibility.code==='parity'){
+    document.getElementById('qsvtOutput').textContent='A valid polynomial of a single parity is required for this target calculation.';
+    document.getElementById('verify').textContent='Structural checks will refresh when a supported polynomial is selected.';
+    return;
+  }
+
+  /* Stage IV */
+  const sigScaled = sigmas.map(s => s/alpha);
+  const sigTrans  = sigScaled.map(poly.fn);
+  const r = sigmas.length;
+  const even=poly.degree%2===0;
+  const Strans=zeros(even?n:m,n);
+  for(let i=0;i<(even?n:r);i++)Strans[i][i]=poly.fn(i<r?sigScaled[i]:0);
+  const Atrans=matmul(matmul(even?V:U,Strans),Vt);
+  const targetFormula=even?'V P(\\Sigma_R/\\alpha)V^{\\dagger}':'U P(\\Sigma/\\alpha)V^{\\dagger}';
+
+  const rows = [];
+  for (let i=0;i<r;i++){
+    rows.push(`<tr>
+      <td>${i+1}</td>
+      <td>${fmt(sigmas[i])}</td>
+      <td>${fmt(sigScaled[i])}</td>
+      <td>${fmt(sigTrans[i])}</td>
+    </tr>`);
+  }
+  document.getElementById('qsvtOutput').innerHTML = `
+    <div class="grid2">
+      <div>
+        <h3>Action on the singular spectrum</h3>
+        <table class="mini">
+          <tr><th>$i$</th><th>$\\sigma_i$</th><th>$\\sigma_i/\\alpha$</th><th>$P(\\sigma_i/\\alpha)$</th></tr>
+          ${rows.join('')}
+        </table>
+        <p>This table is the requested spectral response, computed from the SVD. ${even?"The even target also acts as P(0) on any additional input-kernel directions.":"The odd target maps right singular vectors to left singular vectors."}</p>
+      </div>
+      <div>
+        <h3>Target matrix $${targetFormula}$</h3>
+        $$ ${matToTex(Atrans,'A_{\\rm new}')} $$
+        <p>This target is not a validation of a synthesized matrix circuit. Applications such as inversion, Hamiltonian simulation, and filtering additionally require the appropriate domains, normalization, parity handling, and readout construction.</p>
+      </div>
+    </div>`;
+
+  /* Verification */
+  const UUt = matmul(U, transpose(U));
+  const VVt = matmul(V, transpose(V));
+  const UAUAt = matmul(transpose(UA), UA);
+  function isI(M, k){
+    let err = 0;
+    for (let i=0;i<k;i++) for (let j=0;j<k;j++) err += Math.abs(M[i][j] - (i===j?1:0));
+    return err;
+  }
+  document.getElementById('verify').innerHTML = `
+    <table class="mini">
+      <tr><th>Invariant</th><th>$\\ell^{1}$ deviation</th><th>Status</th></tr>
+      <tr><td>$U\\,U^{\\dagger} = I_{${m}}$</td><td>${isI(UUt,m).toExponential(2)}</td><td>${isI(UUt,m)<1e-6?'✓':'✗'}</td></tr>
+      <tr><td>$V\\,V^{\\dagger} = I_{${n}}$</td><td>${isI(VVt,n).toExponential(2)}</td><td>${isI(VVt,n)<1e-6?'✓':'✗'}</td></tr>
+      <tr><td>$U_A^{\\dagger}\\,U_A = I_{${dim}}$</td><td>${isI(UAUAt,dim).toExponential(2)}</td><td>${isI(UAUAt,dim)<1e-6?'✓':'✗'}</td></tr>
+      <tr><td>$\\sigma_i \\ge 0$</td><td>${sigmas.every(s=>s>=-1e-9) ? '0' : 'NEG'}</td><td>${sigmas.every(s=>s>=-1e-9)?'✓':'✗'}</td></tr>
+    </table>`;
+
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+/* polynomial plot */
+function drawPoly(poly, sigmas, alpha){
+  const svg = document.getElementById('polyPlot');
+  const W = 400, H = 240, pad = 32;
+  const xs = [], ys = [];
+  for (let i=0;i<=200;i++){
+    const x = -1 + 2*i/200;
+    xs.push(x); ys.push(poly.fn(x));
+  }
+  const yMin = Math.min(-1.2, ...ys), yMax = Math.max(1.2, ...ys);
+  const sx = x => pad + (x+1)/2 * (W-2*pad);
+  const sy = y => H - pad - (y - yMin)/(yMax - yMin) * (H-2*pad);
+  let path = `M ${sx(xs[0])} ${sy(ys[0])}`;
+  for (let i=1;i<xs.length;i++) path += ` L ${sx(xs[i])} ${sy(ys[i])}`;
+  let html = '';
+  html += `<rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}" fill="var(--bg-surface)" stroke="var(--border-medium)"/>`;
+  html += `<line x1="${pad}" y1="${sy(0)}" x2="${W-pad}" y2="${sy(0)}" stroke="var(--text-muted)" stroke-dasharray="3,3"/>`;
+  html += `<line x1="${sx(0)}" y1="${pad}" x2="${sx(0)}" y2="${H-pad}" stroke="var(--text-muted)" stroke-dasharray="3,3"/>`;
+  html += `<line x1="${pad}" y1="${sy(1)}" x2="${W-pad}" y2="${sy(1)}" stroke="var(--plot-bound)" stroke-dasharray="2,4"/>`;
+  html += `<line x1="${pad}" y1="${sy(-1)}" x2="${W-pad}" y2="${sy(-1)}" stroke="var(--plot-bound)" stroke-dasharray="2,4"/>`;
+  html += `<path d="${path}" fill="none" stroke="var(--academic-blue)" stroke-width="2.2"/>`;
+  sigmas.forEach((s,i) => {
+    const xv = s/alpha;
+    if (xv < -1.001 || xv > 1.001) return;
+    const yv = poly.fn(xv);
+    html += `<circle cx="${sx(xv)}" cy="${sy(yv)}" r="5" fill="var(--success)" stroke="var(--bg-surface)" stroke-width="2"/>`;
+    html += `<text x="${sx(xv)+8}" y="${sy(yv)-8}" font-family="monospace" font-size="11" fill="var(--success)">σ${i+1}</text>`;
+  });
+  html += `<text x="${W-pad+4}" y="${sy(0)+4}" font-size="10" fill="var(--text-muted)">x</text>`;
+  html += `<text x="${sx(0)+4}" y="${pad-4}" font-size="10" fill="var(--text-muted)">P(x)</text>`;
+  html += `<text x="${sx(-1)-4}" y="${H-pad+12}" font-size="10" fill="var(--text-muted)">−1</text>`;
+  html += `<text x="${sx(1)-4}" y="${H-pad+12}" font-size="10" fill="var(--text-muted)">1</text>`;
+  svg.innerHTML = html;
+}
+
+/* boot: wait for MathJax to be ready before painting dynamic math content */
+// Control event handlers are attached in the HTML attributes above.
+
+function bootApp(){
+  rebuildMatrix();
+  setTimeout(runOptimisation, 200);
+}
+
+let _mjWaitCount = 0;
+(function waitForMathJax(){
+  if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise){
+    window.MathJax.startup.promise.then(bootApp);
+  } else if (_mjWaitCount < 100){
+    _mjWaitCount++;
+    setTimeout(waitForMathJax, 50);
+  } else {
+    bootApp(); // give up waiting; render anyway
+  }
+})();
+</script>
+
+</body>
+</html>
