@@ -229,16 +229,17 @@ window.MathJax = {
     padding: .35rem .65rem; text-decoration: none; font-size: .78rem; font-weight: 600; }
   .stage-nav a:hover { background: var(--academic-blue-light); }
   section.step { background: var(--bg-surface); border: 1px solid var(--border-light);
-    border-radius: 14px; box-shadow: var(--shadow-sm); padding: 1.7rem; margin: 1.5rem 0; min-width: 0; }
+    border-radius: 14px; box-shadow: var(--shadow-sm); padding: 1.45rem 1.6rem; margin: 1.15rem 0; min-width: 0; }
   section.step:first-of-type { border-top: 3px solid var(--gold-bright); }
-  section.step h2 { margin: 0 0 .9rem; font-size: 1.65rem; line-height: 1.25; }
-  h3 { margin: 1.4rem 0 .5rem; font-size: 1.3rem; line-height: 1.35; }
+  section.step h2 { margin: 0 0 .6rem; font-size: 1.65rem; line-height: 1.25; }
+  h3 { margin: 1.2rem 0 .45rem; font-size: 1.3rem; line-height: 1.35; }
   h4 { color: var(--text-secondary); font-size: .78rem; text-transform: uppercase; letter-spacing: .045em; margin: 1rem 0 .55rem; }
-  p { margin: .65rem 0 1rem; }
+  h4 mjx-container { text-transform: none; letter-spacing: 0; }
+  p { margin: .5rem 0 .8rem; }
   ol { padding-left: 1.3rem; }
   li { margin-bottom: .3rem; }
   .nav-menu li,.stage-nav li { margin: 0; }
-  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.6rem; }
+  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.1rem 1.75rem; }
   .grid2 > div { min-width: 0; }
   .matrix-grid { display: inline-grid; gap: 8px; margin: 8px 0; max-width: 100%; }
   .matrix-grid input { width: 80px; min-width: 0; text-align: center; font-size: 15px; }
@@ -250,10 +251,27 @@ window.MathJax = {
     color: var(--text-primary); background: var(--bg-subtle); }
   input[type="text"] { max-width: 100%; }
   input[type="range"] { width: 200px; max-width: 100%; accent-color: var(--academic-blue); vertical-align: middle; }
-  .matrix { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: top;
-    font-family: 'JetBrains Mono',monospace; font-size: 12px; white-space: pre; line-height: 1.65;
-    color: var(--text-primary); background: var(--bg-subtle); border: 1px solid var(--border-light);
-    border-radius: 6px; margin: .4rem 0; padding: .8rem 1rem; }
+  .lab-container mjx-container[jax="CHTML"][display="true"] { margin: .55em 0; }
+  .mat-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 0 2rem; margin: .5rem 0 .1rem; }
+  .mat-row > div { min-width: 0; max-width: 100%; }
+  .op-grid { margin: .35rem 0 .2rem; }
+  .op-card { min-width: 0; background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: .8rem 1rem .2rem; }
+  .op-card h4 { margin: 0; }
+  .op-card p { margin: .1rem 0 .6rem; font-size: .88rem; color: var(--text-secondary); }
+  .poly-layout { align-items: start; }
+  .poly-layout .controls { margin: 0 0 .5rem; }
+  .poly-layout select { width: 100%; }
+  .poly-layout svg.plot { width: 100%; max-width: 560px; margin: .3rem 0 .45rem; }
+  .poly-layout .note { margin-top: 0; }
+  .poly-layout h4 { margin-top: .9rem; }
+  .run-row { margin: .35rem 0 0; }
+  details.theory { margin: 1rem 0 .2rem; }
+  details.theory p { font-size: .9rem; color: var(--text-secondary); }
+  details.theory p:last-child { margin-bottom: .3rem; }
+  .qsp-mat { position: relative; min-height: 3.2rem; }
+  .qsp-mat .mj-buf.is-back { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; }
+  mjx-container .qsp-hl { color: var(--gold-accent); background: var(--gold-soft); border-radius: 3px; }
+  mjx-container .blk { color: var(--academic-blue); }
   .label { color: var(--text-secondary); font-weight: 600; margin-right: .3rem; }
   #qspFeasibility { overflow-wrap: anywhere; }
   .note { margin: 1rem 0; border-left: 3px solid var(--gold-bright); border-radius: 0 6px 6px 0;
@@ -264,7 +282,7 @@ window.MathJax = {
   .matrix-highlight { padding: 1px 4px; border-radius: 3px; }
   table.mini { display: block; width: max-content; max-width: 100%; overflow-x: auto;
     border-collapse: collapse; font-size: .78rem; margin: .6rem 0; }
-  table.mini td,table.mini th { border: 1px solid var(--border-medium); padding: .4rem .65rem; text-align: center; }
+  table.mini td,table.mini th { border: 1px solid var(--border-medium); padding: .3rem .6rem; text-align: center; }
   table.mini th { background: var(--academic-blue-light); color: var(--academic-blue); font-weight: 600; }
   table.mini tr:nth-child(even) { background: var(--bg-subtle); }
   svg.plot { display: block; width: 400px; max-width: 100%; height: auto; background: var(--bg-subtle);
@@ -274,7 +292,7 @@ window.MathJax = {
   .small { color: var(--text-muted); font-size: .77rem; }
   .good { color: var(--success); font-weight: 600; }
   .bad { color: var(--danger); font-weight: 600; }
-  .progressBar { width: 100%; height: 5px; border-radius: 3px; background: var(--border-light); overflow: hidden; margin: .65rem 0; }
+  .progressBar { width: 100%; height: 3px; border-radius: 3px; background: transparent; overflow: hidden; margin: .35rem 0 .45rem; }
   .progressBar div { height: 100%; background: var(--gold-bright); transition: width .2s; }
   .verify-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: .75rem; }
   .verify-card { background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 8px;
@@ -313,7 +331,7 @@ window.MathJax = {
     .lab-container { padding: 1.7rem 1rem 1rem; }
     section.step { padding: 1.15rem; margin: 1rem 0; }
     section.step h2 { font-size: 1.45rem; }
-    .matrix { font-size: 11px; padding: .65rem; }
+    .op-card { padding: .7rem .8rem .15rem; }
     .matrix-grid input { width: 100%; max-width: 80px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -435,33 +453,32 @@ window.MathJax = {
   This construction is exactly unitary whenever $\lVert B\rVert\le 1$.</p>
 
   <div id="blockOutput"></div>
-  <div class="note">Verification: the upper-left $m\times n$ block of $U_A$ literally equals $B = A/\alpha$, and direct computation confirms $U_A^{\dagger} U_A = I_{m+n}$.</div>
 </section>
 
 <!-- STAGE 3 -->
 <section class="step" id="signal-processing">
   <h2>Stage III · Quantum Signal Processing and the Phase Angles $\vec\phi$</h2>
-  <p>Quantum Signal Processing realises a polynomial transformation of a scalar variable $x\in[-1,1]$ via an alternating sequence of two single-qubit rotations:
-  $$U_{\vec\phi}(x)=S(\phi_0)\,W(x)\,S(\phi_1)\,W(x)\cdots W(x)\,S(\phi_d),$$
-  where</p>
+  <p>Quantum Signal Processing realises a polynomial transformation of a scalar variable $x\in[-1,1]$ by alternating a signal rotation $W(x)$ with tunable phase shifts $S(\phi)$:
+  $$U_{\vec\phi}(x)=S(\phi_0)\,W(x)\,S(\phi_1)\,W(x)\cdots W(x)\,S(\phi_d).$$</p>
 
-  <div class="grid2">
-    <div>
+  <div class="grid2 op-grid">
+    <div class="op-card">
       <h4>Signal rotation $W(x)$: encodes the parameter</h4>
-      <div class="matrix">W(x) = [[ x        , i√(1−x²) ],
-       [ i√(1−x²) ,  x        ]]</div>
-      <p>$W(x) = e^{i\arccos(x)\,\sigma_x}$. The signal $x$ is the only non-tunable input; it will later play the role of a singular value $\sigma_i/\alpha$.</p>
+      $$W(x)=\begin{bmatrix} x & i\sqrt{1-x^{2}} \\ i\sqrt{1-x^{2}} & x \end{bmatrix}$$
+      <p>$W(x)=e^{i\arccos(x)\,\sigma_x}$. The signal $x$ is the only non-tunable input; it will later play the role of a singular value $\sigma_i/\alpha$.</p>
     </div>
-    <div>
+    <div class="op-card">
       <h4>Phase shift $S(\phi)$: the tunable knob</h4>
-      <div class="matrix">S(φ) = [[ e^{iφ},   0     ],
-       [   0   , e^{−iφ} ]]</div>
-      <p>$S(\phi) = e^{i\phi\sigma_z}$. The angles $\phi_0,\dots,\phi_d$ are the programmable degrees of freedom that determine which polynomial is realised.</p>
+      $$S(\phi)=\begin{bmatrix} e^{i\phi} & 0 \\ 0 & e^{-i\phi} \end{bmatrix}$$
+      <p>$S(\phi)=e^{i\phi\,\sigma_z}$. The angles $\phi_0,\dots,\phi_d$ are the programmable degrees of freedom that determine which polynomial is realised.</p>
     </div>
   </div>
 
   <h3>Selection of the polynomial $P(x)$</h3>
-  <div class="controls">
+  <p>This page fits $[U_{\vec\phi}(x)]_{1,1}=P(x)$ as a complex equality. Exact rational checks look for obstructions first; the phase search runs only when none is found.</p>
+  <div class="grid2 poly-layout">
+    <div>
+      <div class="controls">
     <select aria-label="Polynomial P(x)" id="polySelect" onchange="onPolyChange()">
       <option value="identity" selected>Identity   ·   P(x) = x   ·   degree 1</option>
       <option value="t2">Chebyshev T₂   ·   P(x) = 2x² − 1   ·   degree 2 (even)</option>
@@ -476,51 +493,46 @@ window.MathJax = {
       coefficients (low → high, comma-separated):
       <input type="text" aria-label="Polynomial coefficients, lowest degree first" id="customCoeffs" value="0,1,0,-0.5" oninput="onPolyChange()" size="22">
     </span>
-  </div>
-
-  <div class="grid2">
-    <div>
+      </div>
       <div id="polyDisplay" style="display:none"></div>
       <svg class="plot" id="polyPlot" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="Selected polynomial on the interval minus one to one, with singular-value sample points"></svg>
       <div class="small">The dashed lines indicate the admissible bound $|P(x)|\le 1$. Green markers indicate the locations of $\sigma_i/\alpha$ for the present $A$.</div>
     </div>
     <div>
-      <h4>QSP in the full-entry convention</h4>
-      <p>This page fits $[U_{\vec\phi}(x)]_{1,1}=P(x)$ as a complex equality. For $d$ signal calls, exact synthesis exists if and only if there is a polynomial $Q$ with $\deg P\le d$, $\deg Q\le d-1$, respective parities $d$ and $d-1$, and
-      $$|P(x)|^2+(1-x^2)|Q(x)|^2=1\quad(x\in[-1,1]).$$
-      For $d=0$, $Q=0$ and $P$ is a constant of modulus one.</p>
-      <p>Equivalently, the degree and parity requirements on $P$ must hold together with $|P(x)|\le1$ for $x\in[-1,1]$, $|P(x)|\ge1$ for real $|x|\ge1$, and, when $d$ is even, $|P(iy)|\ge1$ for every real $y$. These are global conditions. In particular, $|P(\pm1)|=1$, and even sequences also require $|P(0)|=1$. See <a href="https://arxiv.org/abs/1806.01838">Gilyén et al., Theorems 3–4</a>.</p>
-      <p>For a real polynomial, degree, parity, and the bound on $[-1,1]$ are sufficient for a <em>real-part</em> construction, $\operatorname{Re}[U_{\vec\phi}(x)]_{1,1}=P(x)$. That construction can have a nonzero imaginary part and needs a suitable extraction circuit when used as a matrix block. It is a different target from the equality fitted here.</p>
-      <p>The checks below use exact rational arithmetic on the entered decimal coefficients to find obstructions. Passing a finite set of probes is not a proof of the global conditions. The Adam search is a numerical demonstration and may fail for a feasible target.</p>
+      <div id="qspFeasibility" class="note" aria-live="polite"></div>
+      <h4>Phase-angle computation</h4>
+      <p>The optimiser minimises the empirical $L^{2}$ loss on a uniform grid $\{x_k\}\subset[-1,1]$, entirely in the browser:
+      $$\mathcal{L}(\vec\phi)\;=\;\frac{1}{N}\sum_{k=1}^{N}\Bigl|\;\bigl[U_{\vec\phi}(x_k)\bigr]_{1,1}\;-\;P(x_k)\Bigr|^{2}$$</p>
+      <div class="controls run-row">
+        <button onclick="runOptimisation()">Compute / Recompute $\vec\phi$</button>
+        <span id="optStatus" class="small"></span>
+      </div>
+      <div class="progressBar"><div id="optProgress" style="width:0%"></div></div>
+      <div id="anglesOutput"></div>
     </div>
   </div>
 
-  <div id="qspFeasibility" class="note" aria-live="polite"></div>
-  <h3>Phase-Angle Computation</h3>
-  <p>The optimiser minimises the empirical $L^{2}$ loss
-  $$\mathcal{L}(\vec\phi)\;=\;\frac{1}{N}\sum_{k=1}^{N}\Bigl|\;\bigl[U_{\vec\phi}(x_k)\bigr]_{1,1}\;-\;P(x_k)\Bigr|^{2}$$
-  on a uniform grid $\{x_k\}\subset[-1,1]$. The optimisation is performed entirely in the browser; click the button below to (re)run it.</p>
-
-  <div class="controls">
-    <button onclick="runOptimisation()">Compute / Recompute $\vec\phi$</button>
-    <span id="optStatus" class="small"></span>
-  </div>
-  <div class="progressBar"><div id="optProgress" style="width:0%"></div></div>
-
-  <div id="anglesOutput"></div>
+  <details class="theory">
+    <summary>Realizability conditions in the full-entry convention</summary>
+    <p>For $d$ signal calls, exact synthesis of $[U_{\vec\phi}(x)]_{1,1}=P(x)$ exists if and only if there is a polynomial $Q$ with $\deg P\le d$, $\deg Q\le d-1$, respective parities $d$ and $d-1$, and
+    $$|P(x)|^2+(1-x^2)|Q(x)|^2=1\quad(x\in[-1,1]).$$
+    For $d=0$, $Q=0$ and $P$ is a constant of modulus one.</p>
+    <p>Equivalently, the degree and parity requirements on $P$ must hold together with $|P(x)|\le1$ for $x\in[-1,1]$, $|P(x)|\ge1$ for real $|x|\ge1$, and, when $d$ is even, $|P(iy)|\ge1$ for every real $y$. These are global conditions. In particular, $|P(\pm1)|=1$, and even sequences also require $|P(0)|=1$. See <a href="https://arxiv.org/abs/1806.01838">Gilyén et al., Theorems 3–4</a>.</p>
+    <p>For a real polynomial, degree, parity, and the bound on $[-1,1]$ are sufficient for a <em>real-part</em> construction, $\operatorname{Re}[U_{\vec\phi}(x)]_{1,1}=P(x)$. That construction can have a nonzero imaginary part and needs a suitable extraction circuit when used as a matrix block. It is a different target from the equality fitted here.</p>
+    <p>The checks use exact rational arithmetic on the entered decimal coefficients to find obstructions. Passing a finite set of probes is not a proof of the global conditions. The Adam search is a numerical demonstration and may fail for a feasible target.</p>
+  </details>
 
   <h3>Numerical Check of the QSP Product</h3>
   <p>For a numerical candidate, we construct $U_{\vec\phi}(x)$ at the selected point and compare its full complex entry with the target. A separate 257-point validation grid includes both endpoints. These checks report approximation error; they do not prove equality over a continuum.</p>
 
-  <div class="controls">
-    <span class="label">Sample point $x$:</span>
-    <input type="range" aria-label="QSP sample point x" id="qspX" min="-1" max="1" step="0.01" value="0.5" oninput="renderQspProduct()">
-    <span id="qspXVal" class="pill">x = 0.50</span>
-  </div>
-
   <div class="grid2">
     <div>
       <h4>Explicit product $U_{\vec\phi}(x)$ at the chosen $x$</h4>
+      <div class="controls">
+        <span class="label">Sample point $x$:</span>
+        <input type="range" aria-label="QSP sample point x" id="qspX" min="-1" max="1" step="0.01" value="0.5" oninput="renderQspProduct()">
+        <span id="qspXVal" class="pill">x = 0.50</span>
+      </div>
       <div id="qspProductMatrix"></div>
       <p class="small" id="qspProductNote">The highlighted entry is the complex $(1,1)$ position. Both its real and imaginary parts enter the error.</p>
     </div>
@@ -1130,10 +1142,22 @@ function matToTex(M, name){
   const rows = M.map(r => r.map(fmt).join(' & ')).join(' \\\\ ');
   return `${name} = \\begin{bmatrix} ${rows} \\end{bmatrix}`;
 }
-function matToBlock(M){
-  const cols = M[0].length;
-  const w = cols >= 5 ? 7 : 8;
-  return M.map(r=>r.map(v=>fmt(v).padStart(w)).join('  ')).join('\n');
+function dilationToTex(UA, m, n){
+  /* Partition lines mark the m×n block B = A/α in the upper-left corner. */
+  const spec = 'c'.repeat(n) + '|' + 'c'.repeat(m);
+  const last = UA.length - 1;
+  const body = UA.map((row, i) => {
+    const line = row.map((v, j) => (i < m && j < n) ? `\\class{blk}{${fmt(v)}}` : fmt(v)).join(' & ');
+    return i === m - 1 ? `${line} \\\\ \\hline` : (i < last ? `${line} \\\\` : line);
+  }).join(' ');
+  return `U_A = \\left[\\begin{array}{${spec}} ${body} \\end{array}\\right]`;
+}
+function cTex(c, digits = 4){
+  const re = c.re, im = c.im;
+  const num = v => { const t = Math.abs(v).toFixed(digits); return (v < 0 && Number(t) !== 0 ? '-' : '') + t; };
+  if (Math.abs(im) < 1e-5) return num(re);
+  if (Math.abs(re) < 1e-5) return num(im) + '\\,i';
+  return num(re) + (im >= 0 ? ' + ' : ' - ') + Math.abs(im).toFixed(digits) + '\\,i';
 }
 function fmtC(c, digits = 4){
   const re = c.re, im = c.im;
@@ -1167,6 +1191,27 @@ function typesetContainers(ids){
   const els = ids.map(id => document.getElementById(id)).filter(Boolean);
   if (!els.length) return;
   _mjQueue = _mjQueue.then(() => MathJax.typesetPromise(els)).catch(() => {});
+}
+
+/* Typeset live math off-screen, then swap it in, so a dragged slider never flashes raw TeX. */
+function setMathSwap(container, html){
+  const mj = window.MathJax;
+  if (!mj || !mj.typesetPromise || !container.querySelectorAll) { container.innerHTML = html; return; }
+  let bufs = [...container.querySelectorAll(':scope > .mj-buf')];
+  if (bufs.length !== 2) {
+    container.innerHTML = '<div class="mj-buf"></div><div class="mj-buf is-back"></div>';
+    bufs = [...container.querySelectorAll(':scope > .mj-buf')];
+  }
+  const back = bufs.find(b => b.classList.contains('is-back'));
+  const front = bufs.find(b => !b.classList.contains('is-back'));
+  const seq = (container._mjSeq = (container._mjSeq || 0) + 1);
+  if (mj.typesetClear) mj.typesetClear([back]);
+  back.innerHTML = html;
+  _mjQueue = _mjQueue.then(() => mj.typesetPromise([back])).then(() => {
+    if (container._mjSeq !== seq) return;
+    back.classList.remove('is-back');
+    front.classList.add('is-back');
+  }).catch(() => {});
 }
 
 function onPolyChange(){
@@ -1282,11 +1327,11 @@ function renderQspProduct(){
   const target = _currentPoly.fn(x);
   const top = U[0][0];
   const errStr = Math.hypot(top.re - target, top.im).toExponential(2);
-  const matInner = `U_φ(${x.toFixed(2)}) = [[ <span class="matrix-highlight">${fmtC(U[0][0])}</span>,   ${fmtC(U[0][1])} ],\n              [ ${fmtC(U[1][0])},   ${fmtC(U[1][1])} ]]`;
+  const matTex = `$$ U_{\\vec\\phi}(${x.toFixed(2)}) = \\begin{bmatrix} \\class{qsp-hl}{${cTex(U[0][0])}} & ${cTex(U[0][1])} \\\\ ${cTex(U[1][0])} & ${cTex(U[1][1])} \\end{bmatrix} $$`;
 
   const liveMat = box.querySelector && box.querySelector('[data-qsp-mat]');
   if (liveMat) {
-    liveMat.innerHTML = matInner;
+    setMathSwap(liveMat, matTex);
     box.querySelector('[data-qsp-u11]').textContent = fmtC(top);
     box.querySelector('[data-qsp-px]').textContent = target.toFixed(6);
     box.querySelector('[data-qsp-err]').textContent = errStr;
@@ -1294,13 +1339,15 @@ function renderQspProduct(){
   }
 
   box.innerHTML =
-`<div class="matrix" data-qsp-mat>${matInner}</div>
-<table class="mini" style="margin-top:8px">
+`<div class="qsp-mat" data-qsp-mat>${box.querySelector ? '' : matTex}</div>
+<table class="mini">
 <tr><th>Quantity</th><th>Value</th></tr>
 <tr><td>$[U_{\\vec\\phi}(x)]_{1,1}$</td><td data-qsp-u11>${fmtC(top)}</td></tr>
 <tr><td>$P(x)$</td><td data-qsp-px>${target.toFixed(6)}</td></tr>
 <tr><td>$|[U_{\\vec\\phi}(x)]_{1,1}-P(x)|$</td><td data-qsp-err>${errStr}</td></tr>
 </table>`;
+  const freshMat = box.querySelector && box.querySelector('[data-qsp-mat]');
+  if (freshMat) setMathSwap(freshMat, matTex);
   typesetContainers(['qspProductMatrix']);
 }
 
@@ -1354,23 +1401,17 @@ function update(){
 
   /* Stage I */
   document.getElementById('svdOutput').innerHTML = `
-    <div class="grid2">
-      <div>
-        $$ ${matToTex(U,'U')} $$
-        $$ ${matToTex(S,'\\Sigma')} $$
-        $$ ${matToTex(Vt,'V^{\\dagger}')} $$
-      </div>
-      <div>
-        <h3>Reconstruction $U\\,\\Sigma\\,V^{\\dagger}$</h3>
-        $$ ${matToTex(matmul(matmul(U,S),Vt),'')} $$
-        <p>The reconstruction reproduces $A$ to machine precision.</p>
-        <h3>Geometric interpretation</h3>
-        <p>$V^{\\dagger}$ aligns the input with the principal directions of $A$;
-        $\\Sigma$ scales each direction by $\\sigma_i$
-        (${sigmas.map(s=>`<span class="pill">σ=${fmt(s)}</span>`).join('')});
-        $U$ rotates the result into the output subspace.</p>
-      </div>
-    </div>`;
+    <div class="mat-row">
+      <div>$$ ${matToTex(U,'U')} $$</div>
+      <div>$$ ${matToTex(S,'\\Sigma')} $$</div>
+      <div>$$ ${matToTex(Vt,'V^{\\dagger}')} $$</div>
+      <div>$$ ${matToTex(matmul(matmul(U,S),Vt),'U\\,\\Sigma\\,V^{\\dagger}')} $$</div>
+    </div>
+    <p>The reconstruction $U\\,\\Sigma\\,V^{\\dagger}$ reproduces $A$ to machine precision.
+    $V^{\\dagger}$ aligns the input with the principal directions of $A$;
+    $\\Sigma$ scales each direction by $\\sigma_i$
+    (${sigmas.map(s=>`<span class="pill">σ=${fmt(s)}</span>`).join('')});
+    $U$ rotates the result into the output subspace.</p>`;
 
   /* Stage II */
   const dim = m + n;
@@ -1381,11 +1422,12 @@ function update(){
         <h3>Sub-normalised block $B = A/\\alpha$</h3>
         $$ ${matToTex(B, 'B')} $$
         <p>$\\lVert B\\rVert_2 = ${fmt(specNorm(B))}\\;(\\le 1$, as required).</p>
+        <div class="note">Verification: the upper-left $m\\times n$ block of $U_A$ literally equals $B = A/\\alpha$, and direct computation confirms $U_A^{\\dagger} U_A = I_{m+n}$.</div>
       </div>
       <div>
         <h3>Unitary dilation $U_A \\in \\mathbb{R}^{${dim}\\times${dim}}$</h3>
-        <div class="matrix">${matToBlock(UA)}</div>
-        <p>The upper-left $${m}\\times${n}$ block reproduces $B$.</p>
+        $$ ${dilationToTex(UA, m, n)} $$
+        <p>The upper-left $${m}\\times${n}$ block, set off by the partition lines, reproduces $B$.</p>
       </div>
     </div>`;
 
